@@ -8,11 +8,10 @@ Source of truth:
     .changelog/lang_<code>.json  -- localized changelog labels and per-version data
     .changelog/template_changelog.md
 
-Outputs (22 artifacts):
+Outputs (21 artifacts):
     .readme/README-<code>.md     -- one README per language
     README.md                    -- repository root, default language copy
     app/src/main/assets/doc/CHANGELOG-<code>.md
-    CHANGELOG.md                 -- repository root, default language copy
 
 Edit the JSON sources, never the generated markdown.
 
@@ -371,10 +370,8 @@ def build_artifacts(root: Path) -> dict[Path, str]:
             f"Unresolved changelog placeholder for {code}",
         )
         artifacts[Path(f"app/src/main/assets/doc/CHANGELOG-{code}.md")] = changelog_output
-        if code == LANGUAGE_CODE_DEFAULT:
-            artifacts[Path("CHANGELOG.md")] = changelog_output
 
-    require(len(artifacts) == 22, f"Generated artifact inventory drift: {len(artifacts)}")
+    require(len(artifacts) == 21, f"Generated artifact inventory drift: {len(artifacts)}")
     return artifacts
 
 
@@ -422,6 +419,19 @@ def write_or_check(root: Path, check: bool) -> int:
     return len(artifacts)
 
 
+def validate_root_documents(root):
+    extras = sorted(
+        path.name for path in root.iterdir()
+        if path.is_file() and path.name != "README.md"
+        and re.fullmatch(r"(?:README|CHANGELOG)(?:[._-].*)?", path.name, re.IGNORECASE)
+    )
+    if extras:
+        raise SystemExit(
+            "Unexpected root documentation: " + ", ".join(extras)
+            + ". Keep only README.md at the root; use .readme/, app/src/main/assets/doc/, or docs/."
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate the 10-language README and changelog set")
     parser.add_argument("--check", action="store_true", help="Fail if generated Markdown has drifted")
@@ -432,6 +442,7 @@ def main(argv: list[str] | None = None) -> int:
         help=argparse.SUPPRESS,
     )
     args = parser.parse_args(argv)
+    validate_root_documents(args.root)
     try:
         artifacts = write_or_check(args.root, args.check)
     except (MarkdownGenerationError, OSError) as error:
