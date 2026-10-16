@@ -74,6 +74,7 @@ minimum host build: 5275 (AutoJs6 6.8.0+)
 - 모델 안전 검증: 세션 오픈 시 세 모델 파일의 선언 길이와 SHA-256을 검증하고, 실행 시 NCNN 그래프의 실제 출력 형태도 검증합니다. 불일치는 추측 없이 거부됩니다.
 - 안정적인 오류 분류: 컴포넌트 누락, Provider 사용 불가, 모델 거부, 미지원 기능 등은 모두 판별 가능한 오류 코드를 반환하여 스크립트가 정확히 처리할 수 있습니다.
 - 요청 시간 제한과 `detector.close()`를 통한 정리 지원. 네이티브 작업은 협력적 취소를 사용하며 현재 호출이 끝난 후 리소스를 해제할 수 있습니다.
+- 플러그인 도구 `yolo_detect`: AutoJs6 6.8.0부터 MCP, Agent 및 스크립트 API `plugins.tools`에서 탐지를 직접 호출할 수 있으며, 이미지 (또는 화면)와 모델 디렉터리만 전달하면 세션 코드 없이 구조화된 결과를 얻습니다.
 - README와 CHANGELOG는 간체 중국어/번체 중국어 (홍콩/대만)/영어/프랑스어/스페인어/일본어/한국어/러시아어/아랍어 10개 언어를 지원합니다.
 
 ******
@@ -173,6 +174,8 @@ models/yolo11n/
 
 `detector.close()`는 세션과 네이티브 리소스를 해제하며 여러 번 호출해도 안전합니다. 스크립트 종료 시 AutoJs6도 대신 닫아 주지만, `try...finally`로 명시적으로 해제하는 것을 권장합니다. 닫힌 뒤 `detect`를 호출하면 `SESSION_CLOSED`가 반환됩니다.
 
+플러그인 도구 `yolo_detect` (AutoJs6 6.8.0 이상)는 MCP, Agent 및 `plugins.tools.call("yolo_detect", args)`에서 세션 없이 호출할 수 있습니다. `image`는 이미지 경로 또는 `"screen"` (현재 화면), `model`은 모델 디렉터리입니다 (AutoJs6는 그 안의 `model.json`, `model.ncnn.param`, `model.ncnn.bin`만 플러그인에 넘깁니다). 선택 항목: `confidence` (기본 0.25), `iouThreshold` (기본 0.45), `maxDetections` (기본 100, 최대 400), `labels` (이 레이블만 유지). 결과에는 이미지 크기, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), 모델 정보 (`cached`가 true이면 로드된 모델을 재사용, 그리고 `loadMs`)와 `inferenceMs`가 포함됩니다. 호출은 하나씩 실행되고, 플러그인은 마지막으로 로드한 모델만 유지하며, 한 번의 호출은 120초 후 시간 초과됩니다.
+
 ******
 
 ### 기능 경계
@@ -211,7 +214,7 @@ models/yolo11n/
 
 ******
 
-AutoJs6 버전 코드 5275 이상 (즉 6.8.0 이후)이어야 하며 플러그인과 동일 인증서로 서명되어야 합니다. Android 24+ (Android 7.0), targetSdk 37. 기기는 `arm64-v8a, armeabi-v7a, x86, x86_64`여야 합니다. 플러그인 프로토콜 버전 1.0, 현재 Provider 버전 0.1.4 (버전 코드 41).
+AutoJs6 버전 코드 5275 이상 (즉 6.8.0 이후)이어야 하며 플러그인과 동일 인증서로 서명되어야 합니다. Android 24+ (Android 7.0), targetSdk 37. 기기는 `arm64-v8a, armeabi-v7a, x86, x86_64`여야 합니다. 플러그인 프로토콜 버전 1.0, 현재 Provider 버전 0.2.0 (버전 코드 41).
 
 ******
 
@@ -219,7 +222,7 @@ AutoJs6 버전 코드 5275 이상 (즉 6.8.0 이후)이어야 하며 플러그�
 
 ******
 
-이 저장소는 공개되었지만 이 플러그인에는 아직 공개 Release도 공식 플러그인 인덱스 등재도 없습니다. 호환 호스트 AutoJs6 6.8.0 (5275)는 아직 정식 출시되지 않았지만 그 출시는 더 이상 이 플러그인 공개의 필수 전제 조건이 아니며, 공개 Release와 인덱스 등재는 프로덕션 서명 APK와 실기기 최종 검증을 전제로 합니다. `sign.properties`가 없으면 `assembleRelease`는 서명되지 않은 APK를 생성하며, 이는 소스/빌드 증거일 뿐 배포 가능한 산출물이 아닙니다. 현재 버전은 0.1.4 (버전 코드 41)이며, 결함은 롤백이 아니라 새 버전 코드의 전방 수정으로 해결합니다. 프로덕션 서명, 실기기 최종 검증, 공개 상태는 외부 R6 증거 아카이브가 확정합니다. 자세한 내용은 [엔지니어링 노트](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md)를 참조하세요.
+이 저장소는 공개되었지만 이 플러그인에는 아직 공개 Release도 공식 플러그인 인덱스 등재도 없습니다. 호환 호스트 AutoJs6 6.8.0 (5275)는 아직 정식 출시되지 않았지만 그 출시는 더 이상 이 플러그인 공개의 필수 전제 조건이 아니며, 공개 Release와 인덱스 등재는 프로덕션 서명 APK와 실기기 최종 검증을 전제로 합니다. `sign.properties`가 없으면 `assembleRelease`는 서명되지 않은 APK를 생성하며, 이는 소스/빌드 증거일 뿐 배포 가능한 산출물이 아닙니다. 현재 버전은 0.2.0 (버전 코드 41)이며, 결함은 롤백이 아니라 새 버전 코드의 전방 수정으로 해결합니다. 프로덕션 서명, 실기기 최종 검증, 공개 상태는 외부 R6 증거 아카이브가 확정합니다. 자세한 내용은 [엔지니어링 노트](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md)를 참조하세요.
 
 ******
 
@@ -247,6 +250,14 @@ Gradle 빌드 전에 같은 게이트가 `tools/generate_yolo_ncnn_manifest.py`�
 
 ******
 
+# v0.2.0
+
+###### 2026/10/16
+
+* `신규` 플러그인 도구 yolo_detect, MCP, Agent 및 스크립트 API plugins.tools 에서 이미지나 화면 속 물체를 감지: 이미지와 모델 디렉터리 (model.json, model.ncnn.param, model.ncnn.bin 포함) 를 전달하면 레이블, 신뢰도, 경계 상자와 소요 시간을 반환하고, 같은 모델을 연속으로 호출하면 다시 로드하지 않음 (AutoJs6 6.8.0 이상 필요)
+* `수정` 백그라운드에서 플러그인 서비스가 다시 생성된 뒤 모델을 로드하면 플러그인 프로세스가 비정상 종료되는 문제
+* `의존성` AutoJs6 플러그인 도구 계약 AAR 추가 (계약 버전 1, 고정된 AutoJs6 소스 리비전에서 빌드하고 길이와 SHA-256 검증)
+
 # v0.1.4
 
 ###### 2026/10/05
@@ -260,15 +271,6 @@ Gradle 빌드 전에 같은 게이트가 `tools/generate_yolo_ncnn_manifest.py`�
 
 * `수정` 공유 빌드 플러그인 1.8.3을 통해 AGP 9.1의 SDK XML v4 파싱 경고 및 JVM 단위 테스트 조립 작업에서 APK 네이티브 라이브러리 정렬 검사가 잘못 실행되는 문제 해결
 * `개선` compileSdk 와 targetSdk 를 37 (Android 17) 로 올리며, 플러그인 동작은 새 대상 버전의 영향을 받지 않음
-
-# v0.1.2
-
-###### 2026/09/13
-
-* `수정` 버전 날짜를 일관된 영어 형식으로 표시
-* `수정` 표준 Wake 활성화 진입점을 추가하고 설치된 APK의 네이티브 ABI와 모든 언어의 설명을 표시
-* `개선` 다운로드 파일 생성 전에 릴리스 APK의 버전, 서명 및 전체 변형 구성을 검증
-* `개선` 네이티브 ABI 패키징과 플러그인 메타데이터를 arm64-v8a, armeabi-v7a, x86, x86_64로 확장하고 범용 APK와 ABI별 APK를 일치시킴
 
 ##### 더 많은 릴리스 이력은 다음을 참조
 

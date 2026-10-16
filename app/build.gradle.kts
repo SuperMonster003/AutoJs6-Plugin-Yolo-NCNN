@@ -184,6 +184,7 @@ dependencies {
     implementation(files("$rootDir/libs/common-plugin-api.aar"))
     implementation(files("$rootDir/libs/protocol-wire-api.aar"))
     implementation(files("$rootDir/libs/yolo-api.aar"))
+    implementation(files("$rootDir/libs/plugin-tool-api.aar"))
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.test.ext.junit)

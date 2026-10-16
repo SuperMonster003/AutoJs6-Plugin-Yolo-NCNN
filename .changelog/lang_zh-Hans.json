@@ -5,6 +5,18 @@
   "changelog_label_improvement": "优化",
   "changelog_label_dependency": "依赖",
   "$data": {
+    "v0.2.0": {
+      "released_date": "2026/10/16",
+      "feature": [
+        "插件工具 yolo_detect, 用于让 MCP, Agent 与脚本 API plugins.tools 检测图片或屏幕中的物体: 传入图片与模型目录 (含 model.json, model.ncnn.param 和 model.ncnn.bin), 返回标签, 置信度, 边界框与耗时, 连续调用同一模型时无需重复加载 (需要 AutoJs6 6.8.0 及以上版本)"
+      ],
+      "fix": [
+        "插件服务在后台重新创建后再次加载模型时插件进程崩溃的问题"
+      ],
+      "dependency": [
+        "附加 AutoJs6 插件工具契约 AAR (契约版本 1, 从固定的 AutoJs6 源码修订构建, 并校验长度与 SHA-256)"
+      ]
+    },
     "v0.1.4": {
       "released_date": "2026/10/05",
       "improvement": [

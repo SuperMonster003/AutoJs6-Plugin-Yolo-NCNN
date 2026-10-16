@@ -17,6 +17,7 @@
     "模型安全驗證: 開啟工作階段時核驗三個模型檔案的宣告長度與 SHA-256, 執行期核驗 NCNN 圖的實際輸出形狀, 不符即拒絕而非猜測.",
     "穩定錯誤類別: 元件缺失, Provider 不可用, 模型被拒, 能力不支援等情境均回傳可判定的錯誤碼, 便於指令碼針對性處理.",
     "請求支援逾時, 使用 `detector.close()` 清理工作階段; 原生任務採用協作取消, 資源可能需等待目前呼叫結束後釋放.",
+    "外掛程式工具 `yolo_detect`: 自 AutoJs6 6.8.0 起, MCP, Agent 與指令碼 API `plugins.tools` 可直接呼叫偵測, 傳入影像 (或螢幕) 與模型目錄即可取得結構化結果, 不必撰寫工作階段程式碼.",
     "README 與 CHANGELOG 支援簡體中文/繁體中文 (香港/台灣)/英語/法語/西班牙語/日語/韓語/俄語/阿拉伯語十種語言."
   ],
   "h3_quick_start": "快速上手",
@@ -40,6 +41,7 @@
   "p_api_load": "`yolo.load(modelDir, options)` 開啟偵測工作階段並回傳 `YoloDetector`. `options.component` 必填 (形如套件名/類別名的元件字串, 本插件為 `{{ provider_component }}`); 可選 `device` (目前僅接受 `\"cpu\"`), `threads` (預設 {{ default_cpu_threads }}, 上限 {{ max_cpu_threads }}), `decoderId` (預設 `{{ decoder_id }}`), `timeoutMillis` (模型開啟總逾時, 預設 {{ default_open_timeout_millis }} ms, 上限 {{ max_timeout_millis }} ms).",
   "p_api_detect": "`detector.detect(image, options)` 對一張影像同步執行偵測並回傳偵測陣列. `image` 為 AutoJs6 `images` 模組的影像物件 (如 `images.read` 或螢幕截圖所得); 可選 `confidence` (置信度閾值, 預設 {{ default_confidence }}), `iouThreshold` (NMS IoU 閾值, 預設 {{ default_iou }}), `maxDetections` (預設 {{ default_max_detections }}, 上限 {{ max_detections }}), `timeoutMillis` (預設 {{ default_detect_timeout_millis }} ms).",
   "p_api_close": "`detector.close()` 釋放工作階段與原生資源, 可重複呼叫; 指令碼結束時 AutoJs6 也會代為關閉, 但建議用 `try...finally` 顯式釋放. 工作階段關閉後再呼叫 `detect` 會回傳 `SESSION_CLOSED`.",
+  "p_api_tool": "外掛程式工具 `yolo_detect` (AutoJs6 6.8.0 起) 供 MCP, Agent 與 `plugins.tools.call(\"yolo_detect\", args)` 呼叫, 不需要工作階段: `image` 為影像路徑或 `\"screen\"` (目前螢幕), `model` 為模型目錄 (AutoJs6 只向外掛程式交出其中的 `{{ model_manifest_file }}`, `{{ model_param_file }}` 與 `{{ model_bin_file }}`); 可選 `confidence` (預設 {{ default_confidence }}), `iouThreshold` (預設 {{ default_iou }}), `maxDetections` (預設 {{ default_max_detections }}, 上限 {{ max_detections }}) 與 `labels` (只保留這些標籤). 結果包含影像尺寸, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), 模型資訊 (`cached` 為 true 表示重複使用了已載入的模型, 以及 `loadMs`) 與 `inferenceMs`. 呼叫逐一執行, 外掛程式只保留最近一次載入的模型, 單次呼叫逾時為 120 秒.",
   "h3_limits": "能力邊界",
   "p_limits_intro": "為保證行為可預期, 超出以下範圍的請求會被明確拒絕, 不做靜默回退",
   "limits": [

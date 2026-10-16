@@ -17,7 +17,7 @@
 > R10 首个本地能力项已完成 (2026-08-27): Ultralytics YOLO11 NCNN 导出目录到 `model.json` 的
 > 离线生成、固定档位校验、测试与转换指南落地; 其余能力候选仍未排期.
 
-关联记录 (2026-10-15): MCP Server 插件路线图 (`D:/idea-projects/AutoJs6-Plugin-MCP-Server/ROADMAP.md`) 的 P12 选定本插件为插件自描述工具契约的首批试点: 新增实现宿主 `plugin-api/plugin-tool-api` 的服务, 声明短名为 `yolo` 的检测工具 (图片参数由宿主截屏或读文件后经描述符传入, 返回结构化结果), 供 MCP, Agent 与脚本 API `plugins.tools` 调用, 用于验证图片参数, 模型加载耗时与超时 (决策 D29 - D36). 契约尚在设计, 届时在本路线图另立条目.
+关联记录 (2026-10-15): MCP Server 插件路线图 (`D:/idea-projects/AutoJs6-Plugin-MCP-Server/ROADMAP.md`) 的 P12 选定本插件为插件自描述工具契约的首批试点: 新增实现宿主 `plugin-api/plugin-tool-api` 的服务, 声明短名为 `yolo` 的检测工具 (图片参数由宿主截屏或读文件后经描述符传入, 返回结构化结果), 供 MCP, Agent 与脚本 API `plugins.tools` 调用, 用于验证图片参数, 模型加载耗时与超时 (决策 D29 - D36). 已于 2026-10-16 在 R11 落地 (版本 0.2.0).
 
 ## 一、能力现状评估 (结论)
 
@@ -163,6 +163,28 @@
   与原子 `--force`; `docs/model-conversion.md` 覆盖导出、转换、验证边界与排错. 8 项测试已并入
   发布前门禁; 官方 80 类真实导出生成 `[1,84,8400]` (275 层 / 327 Blob), 单类自训练真实导出
   生成 `[1,5,8400]` (274 层 / 326 Blob), 两者 JSON 语义均与已冻结 Provider fixture 完全一致
+
+---
+
+## R11 — 插件工具 yolo_detect (MCP Server P12 试点, 2026-10-16)
+
+> 宿主插件自描述工具契约 v1 (`plugin-api/plugin-tool-api`, 宿主提交 b5debd84a1) 的首批试点. 决策见 MCP Server 路线图
+> P12: D29 - D36, D49 (目录参数, `x-autojs6-files`), D50 (只返回结构化结果, 不附带标注图片).
+
+- [x] 新增 `.tool.YoloToolService` (动作 `org.autojs.plugin.TOOL_PROVIDER`, 受 `org.autojs.permission.PLUGIN` 保护,
+  运行在 `:provider`), `getInfo` 的能力声明契约版本 1. 工具目录短名 `yolo`, 工具 `detect`: 图片参数 (截屏或文件),
+  模型目录参数 (宿主只交出 model.json / model.ncnn.param / model.ncnn.bin), `confidence` / `iouThreshold` /
+  `maxDetections` / `labels`; 只读, 超时 120 s, 并发 1.
+- [x] 模型缓存: 以三个文件的 SHA-256 为身份, 相同文件复用已加载的检测器, 结果报告 `cached` 与 `loadMs`;
+  取消可丢弃排队中的调用, 也可中止进行中的推理.
+- [x] 契约 AAR 单独锁定在 `libs/plugin-tool-api.lock.json`, 不改动 R6 门禁的三 AAR 锁; JVM 测试核对长度与 SHA-256.
+- [x] 修复: 静态链接的 OpenMP 运行时在最后一个用过它的线程退出后整体关闭, 同一进程内重新创建的服务再加载模型即中止
+  (`__kmp_abort_process`, 线程退出后换新线程必现, 旧线程存活时不出现). 原生库加载时启动常驻的 `yolo-openmp-anchor`
+  线程加入 OpenMP; 会话服务 (`YoloProviderService`) 同样按服务实例创建推理线程, 由同一锚定线程覆盖.
+- [x] 验证 (2026-10-16): JVM `YoloToolCatalogTest` 3 项; G8441 (arm64, Android 9) 与 API 30 x86_64 模拟器上
+  `YoloToolServiceTest` 3 项 (含服务重建) 与 `NativeYoloSmokeTest` 通过; 宿主 `YoloPluginToolRoundTripTest` 2 项与
+  MCP Server `p12_plugin_tools.py --yolo` 11/11 通过 (首次加载 155 ms, 推理 259 ms, 第二次调用复用模型).
+- [ ] 0.2.0 公开发布前补测 ColorOS 设备与 16 KB 设备, 并经 `appendDigestToReleasedFiles` 生成完整发布矩阵.
 
 ---
 

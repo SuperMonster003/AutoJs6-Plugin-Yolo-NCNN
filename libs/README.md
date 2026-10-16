@@ -15,3 +15,9 @@ The three AARs are staged from the exact frozen AutoJs6 Host source commit
 corroborates that source identity in `protocol-aars.lock.json`. Exact AAR
 lengths and SHA-256 digests are recorded there. Presence and hashing are
 handoff evidence only; the sibling Gradle build remains a separate gate.
+
+## Plugin tool contract AAR
+
+`plugin-tool-api.aar` (AutoJs6 plugin tool contract v1, MCP Server roadmap P12) is staged separately from the protocol
+AARs above and pinned in `plugin-tool-api.lock.json` with its own AutoJs6 source revision, length and SHA-256;
+`YoloToolCatalogTest` checks the file against that lock.

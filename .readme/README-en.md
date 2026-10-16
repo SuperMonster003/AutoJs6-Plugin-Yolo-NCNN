@@ -74,6 +74,7 @@ The identity above is what the host uses to discover and bind this plugin. Model
 - Model safety validation: session open verifies the declared length and SHA-256 of all three model files, and the actual NCNN graph output shape is verified at runtime; mismatches are rejected, never guessed at.
 - Stable error categories: missing component, provider unavailable, model rejected, unsupported capability, and similar cases all surface decidable error codes that scripts can handle precisely.
 - Request timeouts and cleanup through `detector.close()`; native work uses cooperative cancellation and may finish its current call before releasing resources.
+- Plugin tool `yolo_detect`: from AutoJs6 6.8.0, MCP, Agent, and the script API `plugins.tools` can call detection directly, passing an image (or the screen) and a model directory to get structured results without writing session code.
 - README and CHANGELOG are available in ten languages: Simplified Chinese, Traditional Chinese (HK/TW), English, French, Spanish, Japanese, Korean, Russian, and Arabic.
 
 ******
@@ -173,6 +174,8 @@ The manifest is a compatibility contract, not a relabeling tool: session open ve
 
 `detector.close()` releases the session and native resources and is safe to call repeatedly; AutoJs6 also closes detectors when the script ends, but an explicit `try...finally` release is recommended. Calling `detect` after close returns `SESSION_CLOSED`.
 
+The plugin tool `yolo_detect` (AutoJs6 6.8.0+) serves MCP, Agent, and `plugins.tools.call("yolo_detect", args)` without a session: `image` is an image path or `"screen"` (the current screen), and `model` is the model directory (AutoJs6 hands the plugin only its `model.json`, `model.ncnn.param`, and `model.ncnn.bin`). Optional: `confidence` (default 0.25), `iouThreshold` (default 0.45), `maxDetections` (default 100, up to 400), and `labels` (keep only these labels). The result holds the image size, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), model details (`cached` is true when the loaded model was reused, plus `loadMs`), and `inferenceMs`. Calls run one at a time, the plugin keeps only the most recently loaded model, and each call times out after 120 seconds.
+
 ******
 
 ### Boundaries
@@ -211,7 +214,7 @@ The plugin is designed fail-closed; the following mechanisms are always in effec
 
 ******
 
-Requires AutoJs6 with a version code of at least 5275 (that is, 6.8.0 or later) signed with the same certificate as the plugin; Android 24+ (Android 7.0), targetSdk 37; the device must be `arm64-v8a, armeabi-v7a, x86, x86_64`. Plugin protocol version 1.0; current provider version 0.1.4 (version code 41).
+Requires AutoJs6 with a version code of at least 5275 (that is, 6.8.0 or later) signed with the same certificate as the plugin; Android 24+ (Android 7.0), targetSdk 37; the device must be `arm64-v8a, armeabi-v7a, x86, x86_64`. Plugin protocol version 1.0; current provider version 0.2.0 (version code 41).
 
 ******
 
@@ -219,7 +222,7 @@ Requires AutoJs6 with a version code of at least 5275 (that is, 6.8.0 or later) 
 
 ******
 
-This repository is public, but the plugin has neither a public Release nor an entry in the official plugin index yet; the compatible host AutoJs6 6.8.0 (5275) has not been formally released, but that release is no longer a hard prerequisite for publishing this plugin, and the public Release and index entry are gated on a production-signed APK and the final on-device verification. Without `sign.properties`, `assembleRelease` produces an unsigned APK that is source/build evidence only, not a publishable artifact. The current version is 0.1.4 (version code 41); defects are fixed forward with a new version code, never by rollback. Production signing, final on-device verification, and publication status are bound by the external R6 evidence archive; see the [engineering notes](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
+This repository is public, but the plugin has neither a public Release nor an entry in the official plugin index yet; the compatible host AutoJs6 6.8.0 (5275) has not been formally released, but that release is no longer a hard prerequisite for publishing this plugin, and the public Release and index entry are gated on a production-signed APK and the final on-device verification. Without `sign.properties`, `assembleRelease` produces an unsigned APK that is source/build evidence only, not a publishable artifact. The current version is 0.2.0 (version code 41); defects are fixed forward with a new version code, never by rollback. Production signing, final on-device verification, and publication status are bound by the external R6 evidence archive; see the [engineering notes](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
 
 ******
 
@@ -247,6 +250,14 @@ Before any Gradle build, the same gate also runs the eight standard-library test
 
 ******
 
+# v0.2.0
+
+###### 2026/10/16
+
+* `Feature` Plugin tool yolo_detect, letting MCP, Agent and the script API plugins.tools detect objects in an image or on the screen: pass an image and a model directory (with model.json, model.ncnn.param and model.ncnn.bin) to get labels, confidences, bounding boxes and timings; consecutive calls with the same model do not load it again (requires AutoJs6 6.8.0 or later)
+* `Fix` Plugin process crash when loading a model after the plugin service was recreated in the background
+* `Dependency` Add the AutoJs6 plugin tool contract AAR (contract version 1, built from a pinned AutoJs6 source revision, with its length and SHA-256 verified)
+
 # v0.1.4
 
 ###### 2026/10/05
@@ -260,15 +271,6 @@ Before any Gradle build, the same gate also runs the eight standard-library test
 
 * `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
 * `Improvement` Raise compileSdk and targetSdk to 37 (Android 17); the plugin's behavior does not depend on the new target
-
-# v0.1.2
-
-###### 2026/09/13
-
-* `Fix` Version dates use a consistent English format
-* `Fix` Add the standard Wake activation entry and report native ABIs from the installed APK, with complete localized descriptions
-* `Improvement` Validate release APK versions, signing and the complete variant set before creating download artifacts
-* `Improvement` Extend native ABI packaging and plugin metadata to arm64-v8a, armeabi-v7a, x86 and x86_64, with matching universal and per-ABI APKs
 
 ##### For more release history, see
 

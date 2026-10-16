@@ -7,6 +7,8 @@ import io.github.supermonster003.autojs6.plugin.yolo.ncnn.provider.NativeYoloRun
 import io.github.supermonster003.autojs6.plugin.yolo.ncnn.provider.YoloDecoderRegistry
 import org.autojs.plugin.common.api.PluginCapabilityKeys
 import org.autojs.plugin.common.api.PluginInfo
+import org.autojs.plugin.tool.api.PluginToolCapabilityKeys
+import org.autojs.plugin.tool.api.PluginToolContract
 import org.autojs.plugin.yolo.api.YoloBackend
 import org.autojs.plugin.yolo.api.YoloCapabilities
 import org.autojs.plugin.yolo.api.YoloContract
@@ -115,6 +117,7 @@ internal object YoloPlugin {
                 putString("decoder", DECODER_ID)
                 putBoolean("supportsDetect", true)
                 putBoolean("supportsVulkan", false)
+                putInt(PluginToolCapabilityKeys.CONTRACT_VERSION, PluginToolContract.CONTRACT_VERSION)
             }
         }
     }

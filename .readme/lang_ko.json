@@ -17,6 +17,7 @@
     "모델 안전 검증: 세션 오픈 시 세 모델 파일의 선언 길이와 SHA-256을 검증하고, 실행 시 NCNN 그래프의 실제 출력 형태도 검증합니다. 불일치는 추측 없이 거부됩니다.",
     "안정적인 오류 분류: 컴포넌트 누락, Provider 사용 불가, 모델 거부, 미지원 기능 등은 모두 판별 가능한 오류 코드를 반환하여 스크립트가 정확히 처리할 수 있습니다.",
     "요청 시간 제한과 `detector.close()`를 통한 정리 지원. 네이티브 작업은 협력적 취소를 사용하며 현재 호출이 끝난 후 리소스를 해제할 수 있습니다.",
+    "플러그인 도구 `yolo_detect`: AutoJs6 6.8.0부터 MCP, Agent 및 스크립트 API `plugins.tools`에서 탐지를 직접 호출할 수 있으며, 이미지 (또는 화면)와 모델 디렉터리만 전달하면 세션 코드 없이 구조화된 결과를 얻습니다.",
     "README와 CHANGELOG는 간체 중국어/번체 중국어 (홍콩/대만)/영어/프랑스어/스페인어/일본어/한국어/러시아어/아랍어 10개 언어를 지원합니다."
   ],
   "h3_quick_start": "빠른 시작",
@@ -40,6 +41,7 @@
   "p_api_load": "`yolo.load(modelDir, options)`는 탐지 세션을 열고 `YoloDetector`를 반환합니다. `options.component`는 필수입니다 (패키지명/클래스명 형태의 컴포넌트 문자열, 이 플러그인은 `{{ provider_component }}`). 선택 항목: `device` (현재 `\"cpu\"`만 허용), `threads` (기본 {{ default_cpu_threads }}, 최대 {{ max_cpu_threads }}), `decoderId` (기본 `{{ decoder_id }}`), `timeoutMillis` (모델 오픈 전체 타임아웃, 기본 {{ default_open_timeout_millis }} ms, 최대 {{ max_timeout_millis }} ms).",
   "p_api_detect": "`detector.detect(image, options)`는 이미지 한 장에 대해 동기적으로 탐지를 실행하고 탐지 배열을 반환합니다. `image`는 AutoJs6 `images` 모듈의 이미지 객체입니다 (`images.read`, 스크린샷 등). 선택 항목: `confidence` (신뢰도 임계값, 기본 {{ default_confidence }}), `iouThreshold` (NMS IoU 임계값, 기본 {{ default_iou }}), `maxDetections` (기본 {{ default_max_detections }}, 최대 {{ max_detections }}), `timeoutMillis` (기본 {{ default_detect_timeout_millis }} ms).",
   "p_api_close": "`detector.close()`는 세션과 네이티브 리소스를 해제하며 여러 번 호출해도 안전합니다. 스크립트 종료 시 AutoJs6도 대신 닫아 주지만, `try...finally`로 명시적으로 해제하는 것을 권장합니다. 닫힌 뒤 `detect`를 호출하면 `SESSION_CLOSED`가 반환됩니다.",
+  "p_api_tool": "플러그인 도구 `yolo_detect` (AutoJs6 6.8.0 이상)는 MCP, Agent 및 `plugins.tools.call(\"yolo_detect\", args)`에서 세션 없이 호출할 수 있습니다. `image`는 이미지 경로 또는 `\"screen\"` (현재 화면), `model`은 모델 디렉터리입니다 (AutoJs6는 그 안의 `{{ model_manifest_file }}`, `{{ model_param_file }}`, `{{ model_bin_file }}`만 플러그인에 넘깁니다). 선택 항목: `confidence` (기본 {{ default_confidence }}), `iouThreshold` (기본 {{ default_iou }}), `maxDetections` (기본 {{ default_max_detections }}, 최대 {{ max_detections }}), `labels` (이 레이블만 유지). 결과에는 이미지 크기, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), 모델 정보 (`cached`가 true이면 로드된 모델을 재사용, 그리고 `loadMs`)와 `inferenceMs`가 포함됩니다. 호출은 하나씩 실행되고, 플러그인은 마지막으로 로드한 모델만 유지하며, 한 번의 호출은 120초 후 시간 초과됩니다.",
   "h3_limits": "기능 경계",
   "p_limits_intro": "예측 가능한 동작을 위해, 다음 범위를 벗어나는 요청은 조용한 폴백 없이 명시적으로 거부됩니다",
   "limits": [

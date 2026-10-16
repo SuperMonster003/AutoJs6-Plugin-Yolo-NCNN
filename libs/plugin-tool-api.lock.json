@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "AutoJs6",
+  "sourceRevision": "b5debd84a17a7a438833e710c77adf0ea0b4a93a",
+  "module": "plugin-api/plugin-tool-api",
+  "contractVersion": 1,
+  "artifact": {
+    "name": "plugin-tool-api.aar",
+    "length": 26005,
+    "sha256": "1d13ea2fde0d94458199308cafaeac32ca955d7ae413281460d070df658c9821"
+  }
+}

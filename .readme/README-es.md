@@ -74,6 +74,7 @@ La identidad anterior es la que el host usa para descubrir y vincular este plugi
 - Validación de seguridad del modelo: al abrir la sesión se verifican la longitud declarada y el SHA-256 de los tres archivos, y en ejecución se verifica la forma real de la salida del grafo NCNN; las discrepancias se rechazan, nunca se adivinan.
 - Categorías de error estables: componente ausente, provider no disponible, modelo rechazado, capacidad no soportada y casos similares devuelven códigos de error decidibles que los scripts pueden manejar con precisión.
 - Tiempos de espera y limpieza mediante `detector.close()`; el trabajo nativo usa cancelación cooperativa y puede terminar la llamada actual antes de liberar recursos.
+- Herramienta de plugin `yolo_detect`: desde AutoJs6 6.8.0, MCP, Agent y la API de scripts `plugins.tools` llaman directamente a la detección con una imagen (o la pantalla) y un directorio de modelo para obtener resultados estructurados sin código de sesión.
 - README y CHANGELOG disponibles en diez idiomas: chino simplificado, chino tradicional (HK/TW), inglés, francés, español, japonés, coreano, ruso y árabe.
 
 ******
@@ -173,6 +174,8 @@ El manifiesto es un contrato de compatibilidad, no una herramienta de re-etiquet
 
 `detector.close()` libera la sesión y los recursos nativos y puede llamarse varias veces; AutoJs6 también cierra los detectores al terminar el script, pero se recomienda liberar explícitamente con `try...finally`. Llamar a `detect` tras el cierre devuelve `SESSION_CLOSED`.
 
+La herramienta de plugin `yolo_detect` (AutoJs6 6.8.0+) atiende a MCP, Agent y `plugins.tools.call("yolo_detect", args)` sin sesión: `image` es una ruta de imagen o `"screen"` (la pantalla actual) y `model` es el directorio del modelo (AutoJs6 solo entrega al plugin sus archivos `model.json`, `model.ncnn.param` y `model.ncnn.bin`). Opcionales: `confidence` (por defecto 0.25), `iouThreshold` (por defecto 0.45), `maxDetections` (por defecto 100, hasta 400) y `labels` (conservar solo estas etiquetas). El resultado incluye el tamaño de la imagen, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), datos del modelo (`cached` es true si se reutilizó el modelo cargado, además de `loadMs`) e `inferenceMs`. Las llamadas se ejecutan de una en una, el plugin conserva solo el último modelo cargado y cada llamada expira a los 120 segundos.
+
 ******
 
 ### Límites
@@ -211,7 +214,7 @@ El plugin está diseñado fail-closed; los siguientes mecanismos están siempre 
 
 ******
 
-Requiere AutoJs6 con código de versión no inferior a 5275 (es decir, 6.8.0 o posterior) firmado con el mismo certificado que el plugin; Android 24+ (Android 7.0), targetSdk 37; el dispositivo debe ser `arm64-v8a, armeabi-v7a, x86, x86_64`. Versión de protocolo del plugin 1.0; versión actual del provider 0.1.4 (código de versión 41).
+Requiere AutoJs6 con código de versión no inferior a 5275 (es decir, 6.8.0 o posterior) firmado con el mismo certificado que el plugin; Android 24+ (Android 7.0), targetSdk 37; el dispositivo debe ser `arm64-v8a, armeabi-v7a, x86, x86_64`. Versión de protocolo del plugin 1.0; versión actual del provider 0.2.0 (código de versión 41).
 
 ******
 
@@ -219,7 +222,7 @@ Requiere AutoJs6 con código de versión no inferior a 5275 (es decir, 6.8.0 o p
 
 ******
 
-Este repositorio es público, pero el plugin aún no tiene una Release pública ni entrada en el índice oficial de plugins; el host compatible AutoJs6 6.8.0 (5275) aún no se ha publicado formalmente, pero esa publicación ya no es un requisito previo estricto para publicar este plugin, y la Release pública y la entrada en el índice dependen de un APK firmado para producción y de la verificación final en dispositivo. Sin `sign.properties`, `assembleRelease` produce un APK sin firmar que es solo evidencia de fuente/compilación, no un artefacto publicable. La versión actual es 0.1.4 (código de versión 41); los defectos se corrigen hacia adelante con un nuevo código de versión, nunca con reversiones. La firma de producción, la verificación final en dispositivo y el estado de publicación quedan fijados por el archivo externo de evidencias R6; ver las [notas de ingeniería](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
+Este repositorio es público, pero el plugin aún no tiene una Release pública ni entrada en el índice oficial de plugins; el host compatible AutoJs6 6.8.0 (5275) aún no se ha publicado formalmente, pero esa publicación ya no es un requisito previo estricto para publicar este plugin, y la Release pública y la entrada en el índice dependen de un APK firmado para producción y de la verificación final en dispositivo. Sin `sign.properties`, `assembleRelease` produce un APK sin firmar que es solo evidencia de fuente/compilación, no un artefacto publicable. La versión actual es 0.2.0 (código de versión 41); los defectos se corrigen hacia adelante con un nuevo código de versión, nunca con reversiones. La firma de producción, la verificación final en dispositivo y el estado de publicación quedan fijados por el archivo externo de evidencias R6; ver las [notas de ingeniería](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
 
 ******
 
@@ -247,6 +250,14 @@ Antes de cualquier compilación Gradle, la misma puerta también ejecuta las och
 
 ******
 
+# v0.2.0
+
+###### 2026/10/16
+
+* `Novedad` Herramienta de plugin yolo_detect, para que MCP, Agent y la API de scripts plugins.tools detecten objetos en una imagen o en la pantalla: recibe una imagen y un directorio de modelo (con model.json, model.ncnn.param y model.ncnn.bin) y devuelve etiquetas, confianzas, cuadros delimitadores y tiempos; las llamadas consecutivas con el mismo modelo no lo vuelven a cargar (requiere AutoJs6 6.8.0 o posterior)
+* `Corrección` Cierre inesperado del proceso del plugin al cargar un modelo después de que el servicio del plugin se recreara en segundo plano
+* `Dependencia` Se añade el AAR del contrato de herramientas de plugins de AutoJs6 (versión de contrato 1, compilado desde una revisión fija del código fuente de AutoJs6, con longitud y SHA-256 verificados)
+
 # v0.1.4
 
 ###### 2026/10/05
@@ -260,15 +271,6 @@ Antes de cualquier compilación Gradle, la misma puerta también ejecuta las och
 
 * `Corrección` Advertencias de lectura de SDK XML v4 con AGP 9.1 y comprobaciones de alineación nativa de APK activadas por error al ensamblar pruebas unitarias JVM, mediante los plugins de compilación compartidos 1.8.3
 * `Mejora` compileSdk y targetSdk suben a 37 (Android 17); el comportamiento del plugin no depende del nuevo objetivo
-
-# v0.1.2
-
-###### 2026/09/13
-
-* `Corrección` Las fechas de versión mantienen un formato uniforme en inglés
-* `Corrección` Añadir la activación Wake estándar e informar de las ABI nativas del APK instalado con descripciones localizadas completas
-* `Mejora` Validación de las versiones, firmas y variantes completas de los APK antes de crear los archivos de descarga
-* `Mejora` Ampliar el empaquetado de ABI nativas y los metadatos del complemento a arm64-v8a, armeabi-v7a, x86 y x86_64, con APK universales e individuales coherentes
 
 ##### Para más historial, ver
 

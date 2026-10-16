@@ -74,6 +74,7 @@ minimum host build: 5275 (AutoJs6 6.8.0+)
 - 模型安全校验: 打开会话时核验三个模型文件的声明长度与 SHA-256, 运行时核验 NCNN 图的实际输出形状, 不符即拒绝而非猜测.
 - 稳定错误类别: 组件缺失, Provider 不可用, 模型被拒, 能力不支持等场景均返回可判定的错误码, 便于脚本针对性处理.
 - 请求支持超时, 使用 `detector.close()` 清理会话; 原生任务采用协作取消, 资源可能需等待当前调用结束后释放.
+- 插件工具 `yolo_detect`: AutoJs6 6.8.0 起, MCP, Agent 与脚本 API `plugins.tools` 可直接调用检测, 传入图片 (或屏幕) 与模型目录即可得到结构化结果, 无需编写会话代码.
 - README 与 CHANGELOG 支持简体中文/繁体中文 (香港/台湾)/英语/法语/西班牙语/日语/韩语/俄语/阿拉伯语十种语言.
 
 ******
@@ -173,6 +174,8 @@ manifest 是兼容性契约而非重标签工具: 打开会话时核验三个文
 
 `detector.close()` 释放会话与原生资源, 可重复调用; 脚本结束时 AutoJs6 也会代为关闭, 但建议用 `try...finally` 显式释放. 会话关闭后再调用 `detect` 会返回 `SESSION_CLOSED`.
 
+插件工具 `yolo_detect` (AutoJs6 6.8.0 起) 供 MCP, Agent 与 `plugins.tools.call("yolo_detect", args)` 调用, 不需要会话: `image` 为图片路径或 `"screen"` (当前屏幕), `model` 为模型目录 (AutoJs6 只向插件交出其中的 `model.json`, `model.ncnn.param` 与 `model.ncnn.bin`); 可选 `confidence` (默认 0.25), `iouThreshold` (默认 0.45), `maxDetections` (默认 100, 上限 400) 与 `labels` (只保留这些标签). 结果包含图片尺寸, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), 模型信息 (`cached` 为 true 表示复用了已加载的模型, 以及 `loadMs`) 与 `inferenceMs`. 调用逐个执行, 插件只保留最近一次加载的模型, 单次调用超时为 120 秒.
+
 ******
 
 ### 能力边界
@@ -211,7 +214,7 @@ manifest 是兼容性契约而非重标签工具: 打开会话时核验三个文
 
 ******
 
-需要 AutoJs6 版本号不低于 5275 (即 6.8.0 及以上) 且与插件同证书签名; Android 24+ (Android 7.0), targetSdk 37; 设备须为 `arm64-v8a, armeabi-v7a, x86, x86_64`. 插件协议版本 1.0; 当前 Provider 版本 0.1.4 (版本号 41).
+需要 AutoJs6 版本号不低于 5275 (即 6.8.0 及以上) 且与插件同证书签名; Android 24+ (Android 7.0), targetSdk 37; 设备须为 `arm64-v8a, armeabi-v7a, x86, x86_64`. 插件协议版本 1.0; 当前 Provider 版本 0.2.0 (版本号 41).
 
 ******
 
@@ -219,7 +222,7 @@ manifest 是兼容性契约而非重标签工具: 打开会话时核验三个文
 
 ******
 
-本仓库已公开, 但本插件尚未发布公开 Release, 也尚未收录进官方插件索引; 兼容宿主 AutoJs6 6.8.0 (5275) 尚未正式发布, 但宿主正式发布不再是本插件公开发布的硬性前置条件, 公开 Release 与官方索引条目以生产签名 APK 与真机终验为前置. `assembleRelease` 在缺少 `sign.properties` 时产出未签名 APK, 仅作为源码/构建证据, 不可视为可发布产物. 当前版本为 0.1.4 (版本号 41); 缺陷通过前向修复的新版本号解决, 不做版本回滚. 生产签名, 真机终验与发布状态以外部 R6 证据档案为准, 详见 [工程记录](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
+本仓库已公开, 但本插件尚未发布公开 Release, 也尚未收录进官方插件索引; 兼容宿主 AutoJs6 6.8.0 (5275) 尚未正式发布, 但宿主正式发布不再是本插件公开发布的硬性前置条件, 公开 Release 与官方索引条目以生产签名 APK 与真机终验为前置. `assembleRelease` 在缺少 `sign.properties` 时产出未签名 APK, 仅作为源码/构建证据, 不可视为可发布产物. 当前版本为 0.2.0 (版本号 41); 缺陷通过前向修复的新版本号解决, 不做版本回滚. 生产签名, 真机终验与发布状态以外部 R6 证据档案为准, 详见 [工程记录](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
 
 ******
 
@@ -247,6 +250,14 @@ manifest 是兼容性契约而非重标签工具: 打开会话时核验三个文
 
 ******
 
+# v0.2.0
+
+###### 2026/10/16
+
+* `新增` 插件工具 yolo_detect, 用于让 MCP, Agent 与脚本 API plugins.tools 检测图片或屏幕中的物体: 传入图片与模型目录 (含 model.json, model.ncnn.param 和 model.ncnn.bin), 返回标签, 置信度, 边界框与耗时, 连续调用同一模型时无需重复加载 (需要 AutoJs6 6.8.0 及以上版本)
+* `修复` 插件服务在后台重新创建后再次加载模型时插件进程崩溃的问题
+* `依赖` 附加 AutoJs6 插件工具契约 AAR (契约版本 1, 从固定的 AutoJs6 源码修订构建, 并校验长度与 SHA-256)
+
 # v0.1.4
 
 ###### 2026/10/05
@@ -260,15 +271,6 @@ manifest 是兼容性契约而非重标签工具: 打开会话时核验三个文
 
 * `修复` AGP 9.1 构建时的 SDK XML v4 解析警告, 以及 JVM 单元测试误触发 APK 原生库对齐检查的问题 (共享构建插件 1.8.3)
 * `优化` compileSdk/targetSdk 升级至 37 (Android 17)
-
-# v0.1.2
-
-###### 2026/09/13
-
-* `修复` 版本日期受构建环境语言影响, 未统一使用英文格式的问题
-* `修复` 插件激活入口, 已安装 ABI 上报及多语言描述缺失的问题
-* `优化` 发布前校验 APK 版本, 签名及变体完整性
-* `优化` 原生库支持 arm64-v8a/armeabi-v7a/x86/x86_64, 并提供通用及各 ABI 独立安装包
 
 ##### 更多发行历史可参阅
 

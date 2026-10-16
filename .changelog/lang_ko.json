@@ -5,6 +5,18 @@
   "changelog_label_improvement": "개선",
   "changelog_label_dependency": "의존성",
   "$data": {
+    "v0.2.0": {
+      "released_date": "2026/10/16",
+      "feature": [
+        "플러그인 도구 yolo_detect, MCP, Agent 및 스크립트 API plugins.tools 에서 이미지나 화면 속 물체를 감지: 이미지와 모델 디렉터리 (model.json, model.ncnn.param, model.ncnn.bin 포함) 를 전달하면 레이블, 신뢰도, 경계 상자와 소요 시간을 반환하고, 같은 모델을 연속으로 호출하면 다시 로드하지 않음 (AutoJs6 6.8.0 이상 필요)"
+      ],
+      "fix": [
+        "백그라운드에서 플러그인 서비스가 다시 생성된 뒤 모델을 로드하면 플러그인 프로세스가 비정상 종료되는 문제"
+      ],
+      "dependency": [
+        "AutoJs6 플러그인 도구 계약 AAR 추가 (계약 버전 1, 고정된 AutoJs6 소스 리비전에서 빌드하고 길이와 SHA-256 검증)"
+      ]
+    },
     "v0.1.4": {
       "released_date": "2026/10/05",
       "improvement": [

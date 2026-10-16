@@ -17,6 +17,7 @@
     "モデル安全検証: セッションオープン時に 3 ファイルの宣言長と SHA-256 を検証し, 実行時には NCNN グラフの実際の出力形状も検証. 不一致は推測せず拒否.",
     "安定したエラー分類: コンポーネント未指定, Provider 利用不可, モデル拒否, 非対応機能などはすべて判定可能なエラーコードを返し, スクリプト側で的確に処理可能.",
     "要求のタイムアウトと `detector.close()` による解放に対応. ネイティブ処理は協調的にキャンセルされ, 現在の呼び出しが完了してからリソースを解放する場合があります.",
+    "プラグインツール `yolo_detect`: AutoJs6 6.8.0 以降, MCP, Agent とスクリプト API `plugins.tools` から検出を直接呼び出せ, 画像 (または画面) とモデルディレクトリを渡すだけでセッションのコードなしに構造化された結果が得られます.",
     "README と CHANGELOG は簡体字中国語/繁体字中国語 (香港/台湾)/英語/フランス語/スペイン語/日本語/韓国語/ロシア語/アラビア語の 10 言語に対応."
   ],
   "h3_quick_start": "クイックスタート",
@@ -40,6 +41,7 @@
   "p_api_load": "`yolo.load(modelDir, options)` は検出セッションを開いて `YoloDetector` を返します. `options.component` は必須です (パッケージ名/クラス名形式のコンポーネント文字列, 本プラグインでは `{{ provider_component }}`). 任意項目: `device` (現在は `\"cpu\"` のみ), `threads` (既定 {{ default_cpu_threads }}, 上限 {{ max_cpu_threads }}), `decoderId` (既定 `{{ decoder_id }}`), `timeoutMillis` (モデルオープン全体のタイムアウト, 既定 {{ default_open_timeout_millis }} ms, 上限 {{ max_timeout_millis }} ms).",
   "p_api_detect": "`detector.detect(image, options)` は 1 枚の画像に対して同期的に検出を実行し, 検出配列を返します. `image` は AutoJs6 `images` モジュールの画像オブジェクトです (`images.read` やスクリーンショットなど). 任意項目: `confidence` (信頼度しきい値, 既定 {{ default_confidence }}), `iouThreshold` (NMS の IoU しきい値, 既定 {{ default_iou }}), `maxDetections` (既定 {{ default_max_detections }}, 上限 {{ max_detections }}), `timeoutMillis` (既定 {{ default_detect_timeout_millis }} ms).",
   "p_api_close": "`detector.close()` はセッションとネイティブリソースを解放し, 何度呼んでも安全です. スクリプト終了時には AutoJs6 も代わりに閉じますが, `try...finally` での明示的な解放を推奨します. クローズ後の `detect` 呼び出しは `SESSION_CLOSED` を返します.",
+  "p_api_tool": "プラグインツール `yolo_detect` (AutoJs6 6.8.0 以降) は MCP, Agent と `plugins.tools.call(\"yolo_detect\", args)` からセッションなしで呼び出せます. `image` は画像のパスまたは `\"screen\"` (現在の画面), `model` はモデルディレクトリです (AutoJs6 はその中の `{{ model_manifest_file }}`, `{{ model_param_file }}`, `{{ model_bin_file }}` だけをプラグインに渡します). 任意項目: `confidence` (既定 {{ default_confidence }}), `iouThreshold` (既定 {{ default_iou }}), `maxDetections` (既定 {{ default_max_detections }}, 上限 {{ max_detections }}), `labels` (これらのラベルだけを残す). 結果には画像サイズ, `count`, `detections` (`label`, `classId`, `confidence`, `bounds`), モデル情報 (`cached` が true なら読み込み済みのモデルを再利用, および `loadMs`) と `inferenceMs` が含まれます. 呼び出しは 1 件ずつ実行され, プラグインは最後に読み込んだモデルだけを保持し, 1 回の呼び出しは 120 秒でタイムアウトします.",
   "h3_limits": "機能境界",
   "p_limits_intro": "予測可能な動作を保つため, 以下の範囲外のリクエストは静かなフォールバックではなく明示的に拒否されます",
   "limits": [

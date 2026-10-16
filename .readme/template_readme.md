@@ -157,6 +157,8 @@ models/yolo11n/
 
 {{ p_api_close }}
 
+{{ p_api_tool }}
+
 ******
 
 ### {{ h3_limits }}

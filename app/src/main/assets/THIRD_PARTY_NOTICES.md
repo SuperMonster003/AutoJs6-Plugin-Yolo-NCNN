@@ -38,8 +38,9 @@ release build input.
 ## AutoJs6 protocol AARs
 
 `common-plugin-api.aar`, `protocol-wire-api.aar`, and `yolo-api.aar` are
-pinned AutoJs6 protocol artifacts. Their source is licensed under MPL-2.0; the
-APK includes `assets/licenses/MPL-2.0.txt`.
+pinned AutoJs6 protocol artifacts, and `plugin-tool-api.aar` is the pinned
+AutoJs6 plugin tool contract. Their source is licensed under MPL-2.0; the APK
+includes `assets/licenses/MPL-2.0.txt`.
 
 ## Models and validation images
 

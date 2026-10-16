@@ -5,6 +5,18 @@
   "changelog_label_improvement": "優化",
   "changelog_label_dependency": "依賴",
   "$data": {
+    "v0.2.0": {
+      "released_date": "2026/10/16",
+      "feature": [
+        "外掛程式工具 yolo_detect, 用於讓 MCP, Agent 與腳本 API plugins.tools 檢測圖片或螢幕中的物件: 傳入圖片與模型目錄 (含 model.json, model.ncnn.param 和 model.ncnn.bin), 返回標籤, 置信度, 邊界框與耗時, 連續調用同一模型時無需重複載入 (需要 AutoJs6 6.8.0 或以上版本)"
+      ],
+      "fix": [
+        "外掛程式服務在背景重新建立後再次載入模型時外掛程式進程崩潰的問題"
+      ],
+      "dependency": [
+        "附加 AutoJs6 外掛程式工具契約 AAR (契約版本 1, 由固定的 AutoJs6 原始碼修訂構建, 並校驗長度與 SHA-256)"
+      ]
+    },
     "v0.1.4": {
       "released_date": "2026/10/05",
       "improvement": [

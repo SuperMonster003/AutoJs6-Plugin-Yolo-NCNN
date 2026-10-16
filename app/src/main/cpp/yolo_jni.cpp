@@ -13,6 +13,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <cpu.h>
 #include <mat.h>
 #include <net.h>
 #include <platform.h>
@@ -166,6 +167,15 @@ Java_io_github_supermonster003_autojs6_plugin_yolo_ncnn_provider_NativeYoloRunti
     jobject /* self */
 ) {
     return env->NewStringUTF("ncnn/" NCNN_VERSION_STRING);
+}
+
+// Any OpenMP query registers the calling thread with the runtime; see OpenMpAnchor in NativeYoloRuntime.kt.
+extern "C" JNIEXPORT jint JNICALL
+Java_io_github_supermonster003_autojs6_plugin_yolo_ncnn_provider_OpenMpAnchor_nativeJoin(
+    JNIEnv* /* env */,
+    jobject /* self */
+) {
+    return ncnn::get_omp_num_threads();
 }
 
 extern "C" JNIEXPORT jlong JNICALL

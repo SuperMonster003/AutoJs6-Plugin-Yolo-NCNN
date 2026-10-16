@@ -4,6 +4,14 @@
 
 ******
 
+# v0.2.0
+
+###### 2026/10/16
+
+* `Feature` Plugin tool yolo_detect, letting MCP, Agent and the script API plugins.tools detect objects in an image or on the screen: pass an image and a model directory (with model.json, model.ncnn.param and model.ncnn.bin) to get labels, confidences, bounding boxes and timings; consecutive calls with the same model do not load it again (requires AutoJs6 6.8.0 or later)
+* `Fix` Plugin process crash when loading a model after the plugin service was recreated in the background
+* `Dependency` Add the AutoJs6 plugin tool contract AAR (contract version 1, built from a pinned AutoJs6 source revision, with its length and SHA-256 verified)
+
 # v0.1.4
 
 ###### 2026/10/05

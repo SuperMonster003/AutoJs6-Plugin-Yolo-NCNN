@@ -112,6 +112,18 @@
                 android:value="@string/plugin_supported_abis" />
         </service>
 
+        <!-- AutoJs6 plugin tool contract v1 (MCP Server roadmap P12): yolo_detect for MCP Server, agents and plugins.tools. -->
+        <service
+            android:name=".tool.YoloToolService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="org.autojs.permission.PLUGIN"
+            android:process=":provider">
+            <intent-filter>
+                <action android:name="org.autojs.plugin.TOOL_PROVIDER" />
+            </intent-filter>
+        </service>
+
     </application>
 
 </manifest>

@@ -15,23 +15,56 @@ internal class NativeYoloEngine(
     private val handle = AtomicLong(nativeHandle)
 
     override fun detect(request: YoloDetectRequest, imageFd: ParcelFileDescriptor): YoloDetectResult {
-        val activeHandle = handle.get()
-        check(activeHandle != 0L) { "YOLO detector is closed" }
         val startedAt = SystemClock.elapsedRealtime()
-        val values = NativeYoloRuntime.detect(
-            handle = activeHandle,
+        val detections = detectRgba(
             sequence = request.sequence,
-            fd = imageFd.fd,
+            imageFd = imageFd,
             width = request.image.width,
             height = request.image.height,
             rowStride = request.image.rowStride,
             sizeBytes = request.image.sizeBytes,
-            confidenceThreshold = request.confidenceThreshold.toFloat(),
-            iouThreshold = request.iouThreshold.toFloat(),
+            confidenceThreshold = request.confidenceThreshold,
+            iouThreshold = request.iouThreshold,
             maxDetections = request.maxDetections,
         )
+        return YoloDetectResult(
+            requestId = request.requestId,
+            sequence = request.sequence,
+            imageWidth = request.image.width,
+            imageHeight = request.image.height,
+            elapsedMillis = (SystemClock.elapsedRealtime() - startedAt).coerceAtLeast(0L),
+            detections = detections,
+        )
+    }
+
+    /** Detects in an RGBA_8888 frame behind [imageFd]; also used by the plugin tool service (MCP Server roadmap P12). */
+    fun detectRgba(
+        sequence: Long,
+        imageFd: ParcelFileDescriptor,
+        width: Int,
+        height: Int,
+        rowStride: Int,
+        sizeBytes: Long,
+        confidenceThreshold: Double,
+        iouThreshold: Double,
+        maxDetections: Int,
+    ): List<YoloDetection> {
+        val activeHandle = handle.get()
+        check(activeHandle != 0L) { "YOLO detector is closed" }
+        val values = NativeYoloRuntime.detect(
+            handle = activeHandle,
+            sequence = sequence,
+            fd = imageFd.fd,
+            width = width,
+            height = height,
+            rowStride = rowStride,
+            sizeBytes = sizeBytes,
+            confidenceThreshold = confidenceThreshold.toFloat(),
+            iouThreshold = iouThreshold.toFloat(),
+            maxDetections = maxDetections,
+        )
         check(values.size % DETECTION_FIELD_COUNT == 0) { "Native YOLO result is malformed" }
-        check(values.size / DETECTION_FIELD_COUNT <= request.maxDetections) {
+        check(values.size / DETECTION_FIELD_COUNT <= maxDetections) {
             "Native YOLO result exceeds maxDetections"
         }
         val detections = ArrayList<YoloDetection>(values.size / DETECTION_FIELD_COUNT)
@@ -60,14 +93,7 @@ internal class NativeYoloEngine(
                 bounds = YoloBounds(left, top, right, bottom),
             )
         }
-        return YoloDetectResult(
-            requestId = request.requestId,
-            sequence = request.sequence,
-            imageWidth = request.image.width,
-            imageHeight = request.image.height,
-            elapsedMillis = (SystemClock.elapsedRealtime() - startedAt).coerceAtLeast(0L),
-            detections = detections,
-        )
+        return detections
     }
 
     override fun cancel(sequence: Long) {
