@@ -184,6 +184,10 @@
 - [x] 验证 (2026-10-16): JVM `YoloToolCatalogTest` 3 项; G8441 (arm64, Android 9) 与 API 30 x86_64 模拟器上
   `YoloToolServiceTest` 3 项 (含服务重建) 与 `NativeYoloSmokeTest` 通过; 宿主 `YoloPluginToolRoundTripTest` 2 项与
   MCP Server `p12_plugin_tools.py --yolo` 11/11 通过 (首次加载 155 ms, 推理 259 ms, 第二次调用复用模型).
+  第二台: 小米 23046RP50C (`968e9f18`, Android 15 / API 35) 装 0.2.0 release (生产签名, R8) 覆盖 0.1.3, 宿主 debug 5455:
+  宿主 `YoloPluginToolRoundTripTest` 3 项 (新增 30 ms 超时: 调用被取消, 下一次调用复用模型) 与 MCP `--yolo` 11/11 通过.
+  超时用例在小米上暴露宿主桥接的竞态 (先通知插件取消再答复调用方, 插件立即回 CANCELLED 时会盖过超时),
+  已由宿主 `4e280d657` 修复, 两台设备宿主桥接与 YOLO 测试 13/13.
 - [ ] 0.2.0 公开发布前补测 ColorOS 设备与 16 KB 设备, 并经 `appendDigestToReleasedFiles` 生成完整发布矩阵.
 
 ---
