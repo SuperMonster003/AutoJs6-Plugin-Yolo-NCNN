@@ -8,10 +8,11 @@ Source of truth:
     .changelog/lang_<code>.json  -- localized changelog labels and per-version data
     .changelog/template_changelog.md
 
-Outputs (21 artifacts):
+Outputs (32 artifacts):
     .readme/README-<code>.md     -- one README per language
     README.md                    -- repository root, default language copy
     app/src/main/assets/doc/CHANGELOG-<code>.md
+    app/src/main/res/raw[-<qualifier>]/plugin_instruction.md
 
 Edit the JSON sources, never the generated markdown.
 
@@ -49,6 +50,11 @@ LANGUAGE_CODES = [
     "ar",
 ]
 LANGUAGE_CODE_DEFAULT = "zh-Hans"
+ANDROID_RESOURCE_QUALIFIERS = {
+    "zh-Hans": "zh", "zh-Hant-HK": "zh-rHK", "zh-Hant-TW": "zh-rTW",
+    "en": "en", "fr": "fr", "es": "es", "ja": "ja", "ko": "ko",
+    "ru": "ru", "ar": "ar",
+}
 CHANGELOG_CATEGORIES = ["hint", "feature", "fix", "improvement", "dependency"]
 README_LIST_KEYS = ["features", "limits", "security_limits", "further_reading"]
 PLACEHOLDER_MARKERS = (
@@ -371,7 +377,14 @@ def build_artifacts(root: Path) -> dict[Path, str]:
         )
         artifacts[Path(f"app/src/main/assets/doc/CHANGELOG-{code}.md")] = changelog_output
 
-    require(len(artifacts) == 21, f"Generated artifact inventory drift: {len(artifacts)}")
+        instruction = languages[code]["plugin_instruction"].rstrip() + "\n"
+        require(not TEMPLATE_PATTERN.search(instruction), f"Unresolved instruction placeholder for {code}")
+        qualifier = ANDROID_RESOURCE_QUALIFIERS[code]
+        artifacts[Path(f"app/src/main/res/raw-{qualifier}/plugin_instruction.md")] = instruction
+        if code == "en":
+            artifacts[Path("app/src/main/res/raw/plugin_instruction.md")] = instruction
+
+    require(len(artifacts) == 32, f"Generated artifact inventory drift: {len(artifacts)}")
     return artifacts
 
 
@@ -384,6 +397,11 @@ def generated_inventory(root: Path) -> set[Path]:
     inventory.update(
         path.relative_to(root)
         for path in (root / "app/src/main/assets/doc").glob("CHANGELOG-*.md")
+        if path.is_file()
+    )
+    inventory.update(
+        path.relative_to(root)
+        for path in (root / "app/src/main/res").glob("raw*/plugin_instruction.md")
         if path.is_file()
     )
     for name in ("README.md", "CHANGELOG.md"):

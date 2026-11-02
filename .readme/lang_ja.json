@@ -93,5 +93,6 @@
   "text_link_ncnn": "Tencent NCNN",
   "text_link_ultralytics_export": "Ultralytics NCNN エクスポートガイド",
   "text_link_third_party": "サードパーティ通知",
-  "text_link_license": "ライセンス"
+  "text_link_license": "ライセンス",
+  "plugin_instruction": "# AutoJs6 YOLO NCNN\n\n- ランタイム action: `org.autojs.plugin.YOLO`\n- エンジン: `yolo`\n- バリアント: `ncnn`\n- 対応する実行環境: `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` での CPU のみによる検出\n- 対応するモデル構成: マニフェストで宣言された `ultralytics-detect` デコーダーを使用する NCNN YOLO11 detect\n\nVulkan, その他の ABI, セグメンテーション, 姿勢推定, OBB, 追跡, 未知のデコーダーには対応していません. 宣言された機能の範囲外のリクエストは, 暗黙にフォールバックせず拒否されます.\n\nモデルは AutoJs6 が提供する外部リソースであり, このプラグインには含まれません. 各モデルのライセンスと利用条件を守る責任は, モデルの作者と利用者にあります. APK のメインソースセットには, `assets/licenses` と `assets/third_party/ncnn` にプラグインの MPL-2.0 ライセンス, 固定バージョンの NCNN のライセンスと来歴が含まれます. 候補パッケージの検証は別途行われます.\n\nこの CPU/arm64 候補版自体は, 本番用署名の完了を意味しません. 16 KiB ページサイズでのネイティブ読み込みと API 36 arm64 での実行検証には, リリースを妨げない制限があります: `NATIVE_LOAD_16K_DEVICE=NOT_RUN_NO_16K_DEVICE` と `API36_ARM64_RUNTIME=NOT_RUN_NO_AVAILABLE_ENVIRONMENT`. Provider `0.1.0` のバージョンコード `2` が初回リリースであり, 先行するバージョンコード `1` はありません. アップグレード時の実行検証とバージョンのロールバックは `NOT_RUN_BY_PRODUCT_DECISION` で, R6 リリース条件には含まれません. 復旧は Provider の無効化/インデックスからの撤回と, バージョンコード `3` による修正版の提供で行います. 検証済みアーカイブの正確なバージョンコード `2` の再インストールは, 同一バージョンでの復旧でありロールバックではありません."
 }
