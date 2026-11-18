@@ -94,5 +94,40 @@
   "text_link_ultralytics_export": "Ultralytics NCNN export guide",
   "text_link_third_party": "Third-party notices",
   "text_link_license": "License",
-  "plugin_instruction": "# AutoJs6 YOLO NCNN\n\n- Runtime action: `org.autojs.plugin.YOLO`\n- Engine: `yolo`\n- Variant: `ncnn`\n- Supported runtime: CPU-only detection on `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64`\n- Supported model profile: NCNN YOLO11 detect with the manifest-declared\n  `ultralytics-detect` decoder\n\nVulkan, other ABIs, segmentation, pose, OBB, tracking, and unknown decoders are\nnot supported. Requests outside the advertised capabilities are rejected rather\nthan silently falling back.\n\nModels are external resources supplied by AutoJs6 and are not included in this\nplugin. Model authors and users remain responsible for the license and usage\nterms of each model. The main APK source set contains the plugin's MPL-2.0\nlicense and the pinned NCNN license and provenance under `assets/licenses` and\n`assets/third_party/ncnn`; candidate packaging is verified separately.\n\nThis CPU/arm64 candidate does not by itself claim production signing. A 16 KiB\npage-size native load and API 36 arm64 runtime are non-blocking limitations:\n`NATIVE_LOAD_16K_DEVICE=NOT_RUN_NO_16K_DEVICE` and\n`API36_ARM64_RUNTIME=NOT_RUN_NO_AVAILABLE_ENVIRONMENT`. Provider `0.1.0` version\ncode `2` is the first release and has no version code `1` predecessor; upgrade\nruntime and version rollback are `NOT_RUN_BY_PRODUCT_DECISION`, not R6 release\ngates. Recovery uses Provider disable/index withdrawal and a version code `3`\nforward fix. A verified archived exact version code `2` reinstall is\nsame-version recovery, not rollback."
+  "instruction_p_what": "AutoJs6 YOLO NCNN provides offline object detection for AutoJs6 scripts: pass in an image and get back the label, confidence and position of each object in it. Detection runs with NCNN in a separate process without network access; the plugin includes no model, so a YOLO11 detection model has to be prepared.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Make sure this plugin is enabled in the AutoJs6 Plugin Center.",
+    "Prepare a model directory containing the three files `model.json`, `model.ncnn.param` and `model.ncnn.bin`; see the FAQ below for how to prepare them.",
+    "In a script, open the model with `yolo.load`, then detect objects in an image with `detect`; see the examples below."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script_session": "Open the model, detect objects in an image and close the detector when done; `component` is always the component name of this plugin:",
+  "instruction_p_script_tool": "For a one-off detection, the plugin tool `yolo_detect` can also be called without managing a detector:",
+  "instruction_script_notes": [
+    "Each detection contains `label`, `classId`, `confidence` and `bounds` (pixel coordinates in the input image).",
+    "A detector handles one `detect` request at a time; call `close()` to release it when it is no longer needed, and it is also closed automatically when the script ends.",
+    "Only CPU inference and YOLO11 object detection (detect) models are supported; segmentation, pose, classification and other tasks are not."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android 7.0 or later and AutoJs6 6.8.0 or later.",
+    "This plugin and AutoJs6 must be signed with the same signature, which all official releases are."
+  ],
+  "instruction_h3_faq": "FAQ",
+  "instruction_faq": [
+    {
+      "q": "Preparing the model files",
+      "a": "Export a YOLO11 detection model to NCNN with Ultralytics (`yolo export format=ncnn imgsz=640`), then generate `model.json` from the export with the tool on the project homepage; see the [model conversion guide]({{ model_conversion_doc_url }}). The model keeps the license and terms of use of its source."
+    },
+    {
+      "q": "Causes of `YOLO_MODEL_REJECTED`",
+      "a": "`model.json` does not match the model files (for example the file length, SHA-256 or output shape differs), or the model is not a YOLO11 detection model. Export the model again and regenerate `model.json` with the tool."
+    },
+    {
+      "q": "Causes of `YOLO_PROVIDER_UNAVAILABLE`",
+      "a": "This plugin is not enabled, `component` is wrong, or AutoJs6 and this plugin are signed differently (for example a self-built AutoJs6 with the official plugin). Enable this plugin in the Plugin Center and use versions with the same signature."
+    }
+  ],
+  "instruction_p_more": "See the [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) chapter of the AutoJs6 documentation for all options and error codes, and the [project homepage]({{ repo_url }}) for the model requirements."
 }

@@ -3,8 +3,11 @@
 
 Source of truth:
     .readme/common.json          -- language-neutral facts (versions, ids, urls)
-    .readme/lang_<code>.json     -- localized README strings
+    .readme/lang_<code>.json     -- localized README strings and the instruction_* keys
     .readme/template_readme.md   -- README skeleton with {{ placeholders }}
+    .readme/template_plugin_instruction.md
+                                 -- plugin-center instruction skeleton; it can only use the
+                                    instruction_* keys (D:/idea-projects/AUTOJS6_PLUGIN_INSTRUCTION_AGENTS.md)
     .changelog/lang_<code>.json  -- localized changelog labels and per-version data
     .changelog/template_changelog.md
 
@@ -57,6 +60,22 @@ ANDROID_RESOURCE_QUALIFIERS = {
 }
 CHANGELOG_CATEGORIES = ["hint", "feature", "fix", "improvement", "dependency"]
 README_LIST_KEYS = ["features", "limits", "security_limits", "further_reading"]
+# Plugin-center instruction copy lives in its own keys and never borrows README fields.
+INSTRUCTION_KEY_PREFIX = "instruction_"
+INSTRUCTION_LIST_KEYS = [
+    "instruction_start_steps",
+    "instruction_features",
+    "instruction_script_notes",
+    "instruction_requirements",
+]
+INSTRUCTION_FAQ_KEY = "instruction_faq"
+INSTRUCTION_REQUIRED_KEYS = [
+    "instruction_p_what",
+    "instruction_h3_start",
+    "instruction_start_steps",
+    "instruction_h3_requirements",
+    "instruction_requirements",
+]
 PLACEHOLDER_MARKERS = (
     "TODO_TRANSLATION",
     "TRANSLATION_PENDING",
@@ -143,6 +162,14 @@ def bullet_list(value: object) -> str:
     return "\n".join(f"- {item}" for item in value)
 
 
+def numbered_list(value: object) -> str:
+    require(
+        isinstance(value, list) and all(isinstance(item, str) for item in value),
+        "Numbered list source must be a list of strings",
+    )
+    return "\n".join(f"{index}. {item}" for index, item in enumerate(value, start=1))
+
+
 def markdown_link(label: str, url: str) -> str:
     return f"[{label}]({url})"
 
@@ -193,6 +220,37 @@ def validate_collection_shapes(items: dict[str, dict[str, object]], kind: str) -
                     f"{kind} list length mismatch for {code}.{key}: "
                     f"expected={len(base_value)}, got={len(value)}",
                 )
+
+
+def validate_instruction_language(code: str, content: dict[str, object]) -> None:
+    for key in INSTRUCTION_REQUIRED_KEYS:
+        require(key in content, f"Instruction language {code!r} is missing {key!r}")
+    for key, value in content.items():
+        if not key.startswith(INSTRUCTION_KEY_PREFIX):
+            continue
+        if key in INSTRUCTION_LIST_KEYS:
+            require(isinstance(value, list) and bool(value), f"Instruction {code!r} field {key!r} must be a non-empty list")
+            assert isinstance(value, list)
+            for item in value:
+                require(isinstance(item, str) and bool(item), f"Instruction {code!r} field {key!r} must contain non-empty strings only")
+        elif key == INSTRUCTION_FAQ_KEY:
+            require(isinstance(value, list) and bool(value), f"Instruction {code!r} field {key!r} must be a non-empty list")
+            assert isinstance(value, list)
+            for index, item in enumerate(value):
+                require(
+                    isinstance(item, dict)
+                    and set(item) == {"q", "a"}
+                    and all(isinstance(text, str) and bool(text) for text in item.values()),
+                    f"Instruction {code!r} {key}[{index}] must be an object with non-empty 'q' and 'a'",
+                )
+        else:
+            require(isinstance(value, str) and bool(value), f"Instruction {code!r} field {key!r} must be non-empty text")
+        # UI names are quoted with ASCII double quotes; an odd count means a quote was swallowed on the way in.
+        texts = [value] if isinstance(value, str) else [
+            text for item in value for text in (item.values() if isinstance(item, dict) else [item])
+        ]
+        for text in texts:
+            require(text.count('"') % 2 == 0, f"Instruction {code!r} field {key!r} has an unpaired double quote: {text[:60]!r}")
 
 
 def validate_changelog_shapes(changelogs: dict[str, dict[str, object]]) -> None:
@@ -247,6 +305,8 @@ def load_languages(
     validate_key_parity(raw_languages, "README")
     validate_key_parity(raw_changelogs, "changelog")
     validate_collection_shapes(raw_languages, "README")
+    for code in LANGUAGE_CODES:
+        validate_instruction_language(code, raw_languages[code])
     validate_collection_shapes(raw_changelogs, "changelog")
     validate_changelog_shapes(raw_changelogs)
 
@@ -344,6 +404,24 @@ def build_readme_values(
     return content
 
 
+def instruction_faq(items: list[dict[str, str]]) -> str:
+    return "\n\n".join(f"**{item['q']}**\n\n{item['a']}" for item in items)
+
+
+def build_instruction_values(code: str, languages: dict[str, dict[str, object]]) -> dict[str, object]:
+    """Only instruction_* keys reach the instruction template, so it cannot borrow README copy."""
+    values = {key: value for key, value in languages[code].items() if key.startswith(INSTRUCTION_KEY_PREFIX)}
+    for key in INSTRUCTION_LIST_KEYS:
+        if key in values:
+            render = numbered_list if key == "instruction_start_steps" else bullet_list
+            values[f"placeholder_{key}"] = render(values[key])
+    if INSTRUCTION_FAQ_KEY in values:
+        faq = values[INSTRUCTION_FAQ_KEY]
+        assert isinstance(faq, list)
+        values[f"placeholder_{INSTRUCTION_FAQ_KEY}"] = instruction_faq(faq)
+    return values
+
+
 def build_artifacts(root: Path) -> dict[Path, str]:
     root = root.resolve()
     require(LANGUAGE_CODE_DEFAULT in LANGUAGE_CODES, "Default language is not supported")
@@ -351,6 +429,7 @@ def build_artifacts(root: Path) -> dict[Path, str]:
     languages, changelogs = load_languages(root)
     readme_template = load_template(root / ".readme/template_readme.md")
     changelog_template = load_template(root / ".changelog/template_changelog.md")
+    instruction_template = load_template(root / ".readme/template_plugin_instruction.md")
 
     artifacts: dict[Path, str] = {}
     for code in LANGUAGE_CODES:
@@ -377,7 +456,10 @@ def build_artifacts(root: Path) -> dict[Path, str]:
         )
         artifacts[Path(f"app/src/main/assets/doc/CHANGELOG-{code}.md")] = changelog_output
 
-        instruction = languages[code]["plugin_instruction"].rstrip() + "\n"
+        instruction = render_template(
+            instruction_template,
+            build_instruction_values(code, languages),
+        ).rstrip() + "\n"
         require(not TEMPLATE_PATTERN.search(instruction), f"Unresolved instruction placeholder for {code}")
         qualifier = ANDROID_RESOURCE_QUALIFIERS[code]
         artifacts[Path(f"app/src/main/res/raw-{qualifier}/plugin_instruction.md")] = instruction

@@ -1,13 +1,61 @@
-# AutoJs6 YOLO NCNN
+AutoJs6 YOLO NCNN fournit une détection d'objets hors ligne aux scripts AutoJs6: passez une image et obtenez l'étiquette, la confiance et la position de chaque objet qu'elle contient. La détection est effectuée par NCNN dans un processus séparé, sans accès réseau; le plugin n'inclut aucun modèle, il faut donc préparer un modèle de détection YOLO11.
 
-- Action d'exécution: `org.autojs.plugin.YOLO`
-- Moteur: `yolo`
-- Variante: `ncnn`
-- Exécution prise en charge: détection sur CPU uniquement pour `arm64-v8a`, `armeabi-v7a`, `x86` et `x86_64`
-- Profil de modèle pris en charge: NCNN YOLO11 detect avec le décodeur `ultralytics-detect` déclaré dans le manifeste
+### Prise en main
 
-Vulkan, les autres ABI, la segmentation, la pose, OBB, le suivi et les décodeurs inconnus ne sont pas pris en charge. Les requêtes dépassant les capacités déclarées sont rejetées sans repli silencieux.
+1. Vérifiez que ce plugin est activé dans le centre des plugins d'AutoJs6.
+2. Préparez un répertoire de modèle contenant les trois fichiers `model.json`, `model.ncnn.param` et `model.ncnn.bin`; la préparation est décrite dans les questions fréquentes ci-dessous.
+3. Dans un script, ouvrez le modèle avec `yolo.load`, puis détectez les objets d'une image avec `detect`; voir les exemples ci-dessous.
 
-Les modèles sont des ressources externes fournies par AutoJs6 et ne sont pas inclus dans ce plugin. Leurs auteurs et utilisateurs restent responsables du respect de la licence et des conditions d'utilisation de chaque modèle. Le jeu de sources principal de l'APK contient la licence MPL-2.0 du plugin ainsi que la licence et la provenance de la version figée de NCNN dans `assets/licenses` et `assets/third_party/ncnn`; le paquet candidat est vérifié séparément.
+### Utilisation dans les scripts
 
-Ce candidat CPU/arm64 ne garantit pas à lui seul une signature de production. Le chargement natif avec des pages de 16 KiB et l'exécution arm64 sur API 36 constituent des limitations non bloquantes: `NATIVE_LOAD_16K_DEVICE=NOT_RUN_NO_16K_DEVICE` et `API36_ARM64_RUNTIME=NOT_RUN_NO_AVAILABLE_ENVIRONMENT`. Provider `0.1.0`, code de version `2`, est la première publication et n'a pas de prédécesseur de code `1`; la validation des mises à niveau en exécution et le retour de version sont marqués `NOT_RUN_BY_PRODUCT_DECISION` et ne sont pas des critères de publication R6. La récupération repose sur la désactivation de Provider/le retrait de l'index, puis sur un correctif de code de version `3`. Réinstaller l'archive vérifiée du code exact `2` est une récupération à version identique, pas un retour de version.
+Ouvrir le modèle, détecter les objets d'une image et fermer le détecteur ensuite; `component` est toujours le nom de composant de ce plugin:
+
+```js
+let detector = yolo.load("./models/yolo11n", {
+    component: "io.github.supermonster003.autojs6.plugin.yolo.ncnn/.provider.YoloProviderService",
+});
+let image = images.read("./bus.jpg");
+try {
+    detector.detect(image, { confidence: 0.25 }).forEach((d) => {
+        console.log(d.label, d.confidence, d.bounds);
+    });
+} finally {
+    image.recycle();
+    detector.close();
+}
+```
+
+Pour une détection ponctuelle, l'outil de plugin `yolo_detect` peut aussi être appelé sans gérer de détecteur:
+
+```js
+let answer = plugins.tools.call("yolo_detect", {
+    image: "./bus.jpg",
+    model: "./models/yolo11n",
+});
+answer.result.detections.forEach((d) => console.log(d.label, d.confidence));
+```
+
+- Chaque détection contient `label`, `classId`, `confidence` et `bounds` (coordonnées en pixels dans l'image d'entrée).
+- Un détecteur traite une seule requête `detect` à la fois; appelez `close()` pour le libérer lorsqu'il n'est plus utile, et il est aussi fermé automatiquement à la fin du script.
+- Seuls l'inférence sur CPU et les modèles de détection d'objets YOLO11 (detect) sont pris en charge; la segmentation, la pose, la classification et les autres tâches ne le sont pas.
+
+### Prérequis
+
+- Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.
+- Ce plugin et AutoJs6 doivent être signés avec la même signature, ce qui est le cas de toutes les versions officielles.
+
+### Questions fréquentes
+
+**Préparation des fichiers du modèle**
+
+Exportez un modèle de détection YOLO11 au format NCNN avec Ultralytics (`yolo export format=ncnn imgsz=640`), puis générez `model.json` à partir de l'export avec l'outil fourni sur la page du projet; voir le [guide de conversion des modèles](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/model-conversion.md). Le modèle conserve la licence et les conditions d'utilisation de sa source.
+
+**Causes de `YOLO_MODEL_REJECTED`**
+
+`model.json` ne correspond pas aux fichiers du modèle (par exemple la taille des fichiers, le SHA-256 ou la forme de sortie diffère), ou le modèle n'est pas un modèle de détection YOLO11. Exportez de nouveau le modèle, puis régénérez `model.json` avec l'outil.
+
+**Causes de `YOLO_PROVIDER_UNAVAILABLE`**
+
+Ce plugin n'est pas activé, `component` est erroné, ou AutoJs6 et ce plugin ne sont pas signés de la même façon (par exemple un AutoJs6 compilé soi-même avec le plugin officiel). Activez ce plugin dans le centre des plugins et utilisez des versions de même signature.
+
+Toutes les options et tous les codes d'erreur figurent dans le chapitre [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) de la documentation AutoJs6, et les exigences relatives aux modèles sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).

@@ -94,5 +94,40 @@
   "text_link_ultralytics_export": "Ultralytics NCNN 导出指南",
   "text_link_third_party": "第三方组件声明",
   "text_link_license": "许可证",
-  "plugin_instruction": "# AutoJs6 YOLO NCNN\n\n- 运行时 action: `org.autojs.plugin.YOLO`\n- 引擎: `yolo`\n- 变体: `ncnn`\n- 支持的运行方式: 在 `arm64-v8a`, `armeabi-v7a`, `x86` 和 `x86_64` 上仅使用 CPU 进行检测\n- 支持的模型配置: 使用清单声明的 `ultralytics-detect` 解码器的 NCNN YOLO11 detect\n\n不支持 Vulkan, 其他 ABI, 分割, 姿态, OBB, 跟踪和未知解码器. 超出声明能力的请求会被拒绝, 不会静默回退.\n\n模型是 AutoJs6 提供的外部资源, 不包含在本插件中. 模型作者和使用者仍须负责遵守各模型的许可和使用条款. APK 主源码集在 `assets/licenses` 和 `assets/third_party/ncnn` 中包含插件的 MPL-2.0 许可证, 以及固定版本 NCNN 的许可证和来源信息; 候选包的打包验证单独进行.\n\n这个 CPU/arm64 候选版本本身不代表已完成生产签名. 16 KiB 页大小的原生库加载和 API 36 arm64 运行时验证是非阻塞限制: `NATIVE_LOAD_16K_DEVICE=NOT_RUN_NO_16K_DEVICE` 和 `API36_ARM64_RUNTIME=NOT_RUN_NO_AVAILABLE_ENVIRONMENT`. Provider `0.1.0` 版本号 `2` 是首次发布, 没有版本号 `1` 的前身; 升级运行时验证和版本回退标记为 `NOT_RUN_BY_PRODUCT_DECISION`, 不属于 R6 发布门禁. 恢复方式是禁用 Provider/从索引撤下, 再以版本号 `3` 发布向前修复. 重新安装已验证归档的确切版本号 `2` 属于同版本恢复, 不是回退."
+  "instruction_p_what": "AutoJs6 YOLO NCNN 为 AutoJs6 脚本提供离线的目标检测: 传入一张图片, 返回其中各个目标的标签, 置信度与位置. 检测在独立进程中由 NCNN 完成, 不联网; 插件不内置模型, 需要自行准备 YOLO11 检测模型.",
+  "instruction_h3_start": "开始使用",
+  "instruction_start_steps": [
+    "确认 AutoJs6 插件中心里本插件已启用.",
+    "准备模型目录, 其中包含 `model.json`, `model.ncnn.param` 与 `model.ncnn.bin` 三个文件, 准备方法见下文常见问题.",
+    "在脚本中用 `yolo.load` 打开模型, 再用 `detect` 检测图片, 示例见下文."
+  ],
+  "instruction_h3_script": "在脚本中使用",
+  "instruction_p_script_session": "打开模型并检测一张图片, 用完后关闭检测器; `component` 固定写作本插件的组件名:",
+  "instruction_p_script_tool": "只检测一次时, 也可以调用插件工具 `yolo_detect`, 无需管理检测器:",
+  "instruction_script_notes": [
+    "每项检测结果包含 `label`, `classId`, `confidence` 与 `bounds` (输入图片中的像素坐标).",
+    "同一个检测器一次只处理一个 `detect` 请求; 不再使用时调用 `close()` 释放, 脚本结束时也会自动关闭.",
+    "只支持 CPU 推理与 YOLO11 目标检测 (detect) 模型, 不支持分割, 姿态, 分类等任务."
+  ],
+  "instruction_h3_requirements": "运行要求",
+  "instruction_requirements": [
+    "Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.",
+    "本插件与 AutoJs6 需使用相同的签名, 官方发布的版本均满足此条件."
+  ],
+  "instruction_h3_faq": "常见问题",
+  "instruction_faq": [
+    {
+      "q": "模型文件的准备方法",
+      "a": "用 Ultralytics 把 YOLO11 检测模型导出为 NCNN 格式 (`yolo export format=ncnn imgsz=640`), 再用项目主页提供的工具从导出结果生成 `model.json`, 详见 [模型转换指南]({{ model_conversion_doc_url }}). 模型保留其来源的许可与使用条件."
+    },
+    {
+      "q": "报告 `YOLO_MODEL_REJECTED` 的原因",
+      "a": "`model.json` 与模型文件不一致 (例如文件长度, SHA-256 或输出形状不符), 或模型不是 YOLO11 检测模型. 重新导出模型后, 用工具重新生成 `model.json`."
+    },
+    {
+      "q": "报告 `YOLO_PROVIDER_UNAVAILABLE` 的原因",
+      "a": "本插件未启用, `component` 写错, 或 AutoJs6 与本插件的签名不同 (例如自行构建的 AutoJs6 搭配官方插件). 在插件中心启用本插件, 并使用签名一致的版本."
+    }
+  ],
+  "instruction_p_more": "完整的参数与错误代码见 AutoJs6 文档的 [目标检测 (YOLO)](https://docs.autojs6.com/#/yolo) 章节, 模型要求见 [项目主页]({{ repo_url }})."
 }

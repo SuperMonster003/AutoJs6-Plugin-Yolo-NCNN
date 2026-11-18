@@ -94,5 +94,40 @@
   "text_link_ultralytics_export": "Ultralytics NCNN エクスポートガイド",
   "text_link_third_party": "サードパーティ通知",
   "text_link_license": "ライセンス",
-  "plugin_instruction": "# AutoJs6 YOLO NCNN\n\n- ランタイム action: `org.autojs.plugin.YOLO`\n- エンジン: `yolo`\n- バリアント: `ncnn`\n- 対応する実行環境: `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` での CPU のみによる検出\n- 対応するモデル構成: マニフェストで宣言された `ultralytics-detect` デコーダーを使用する NCNN YOLO11 detect\n\nVulkan, その他の ABI, セグメンテーション, 姿勢推定, OBB, 追跡, 未知のデコーダーには対応していません. 宣言された機能の範囲外のリクエストは, 暗黙にフォールバックせず拒否されます.\n\nモデルは AutoJs6 が提供する外部リソースであり, このプラグインには含まれません. 各モデルのライセンスと利用条件を守る責任は, モデルの作者と利用者にあります. APK のメインソースセットには, `assets/licenses` と `assets/third_party/ncnn` にプラグインの MPL-2.0 ライセンス, 固定バージョンの NCNN のライセンスと来歴が含まれます. 候補パッケージの検証は別途行われます.\n\nこの CPU/arm64 候補版自体は, 本番用署名の完了を意味しません. 16 KiB ページサイズでのネイティブ読み込みと API 36 arm64 での実行検証には, リリースを妨げない制限があります: `NATIVE_LOAD_16K_DEVICE=NOT_RUN_NO_16K_DEVICE` と `API36_ARM64_RUNTIME=NOT_RUN_NO_AVAILABLE_ENVIRONMENT`. Provider `0.1.0` のバージョンコード `2` が初回リリースであり, 先行するバージョンコード `1` はありません. アップグレード時の実行検証とバージョンのロールバックは `NOT_RUN_BY_PRODUCT_DECISION` で, R6 リリース条件には含まれません. 復旧は Provider の無効化/インデックスからの撤回と, バージョンコード `3` による修正版の提供で行います. 検証済みアーカイブの正確なバージョンコード `2` の再インストールは, 同一バージョンでの復旧でありロールバックではありません."
+  "instruction_p_what": "AutoJs6 YOLO NCNN は, AutoJs6 のスクリプトにオフラインの物体検出を提供します. 画像を渡すと, 画像内の各物体のラベル, 信頼度, 位置を返します. 検出は独立したプロセスで NCNN が行い, ネットワークには接続しません. プラグインにモデルは含まれていないため, YOLO11 の検出モデルを用意する必要があります.",
+  "instruction_h3_start": "はじめに",
+  "instruction_start_steps": [
+    "AutoJs6 のプラグインセンターでこのプラグインが有効になっていることを確認します.",
+    "`model.json`, `model.ncnn.param`, `model.ncnn.bin` の 3 つのファイルを含むモデルディレクトリを用意します. 用意の方法は下記のよくある質問を参照してください.",
+    "スクリプトで `yolo.load` を使ってモデルを開き, `detect` で画像を検出します. 例は下記を参照してください."
+  ],
+  "instruction_h3_script": "スクリプトでの使い方",
+  "instruction_p_script_session": "モデルを開いて画像を 1 枚検出し, 使い終わったら検出器を閉じます. `component` には常にこのプラグインのコンポーネント名を指定します:",
+  "instruction_p_script_tool": "1 回だけ検出する場合は, 検出器を管理せずにプラグインツール `yolo_detect` を呼び出すこともできます:",
+  "instruction_script_notes": [
+    "各検出結果には `label`, `classId`, `confidence`, `bounds` (入力画像内のピクセル座標) が含まれます.",
+    "1 つの検出器が同時に処理できる `detect` 要求は 1 つだけです. 不要になったら `close()` で解放してください. スクリプトの終了時にも自動的に閉じられます.",
+    "CPU での推論と YOLO11 の物体検出 (detect) モデルのみに対応しており, セグメンテーション, 姿勢推定, 分類などのタスクには対応していません."
+  ],
+  "instruction_h3_requirements": "動作要件",
+  "instruction_requirements": [
+    "Android 7.0 以降, AutoJs6 6.8.0 以降.",
+    "このプラグインと AutoJs6 は同じ署名である必要があります. 公式リリースはすべてこの条件を満たしています."
+  ],
+  "instruction_h3_faq": "よくある質問",
+  "instruction_faq": [
+    {
+      "q": "モデルファイルの用意の方法",
+      "a": "Ultralytics で YOLO11 の検出モデルを NCNN 形式にエクスポートし (`yolo export format=ncnn imgsz=640`), プロジェクトページのツールでエクスポート結果から `model.json` を生成します. 詳しくは [モデル変換ガイド]({{ model_conversion_doc_url }}) を参照してください. モデルには入手元のライセンスと利用条件が引き続き適用されます."
+    },
+    {
+      "q": "`YOLO_MODEL_REJECTED` が報告される理由",
+      "a": "`model.json` とモデルファイルが一致していない (ファイルサイズ, SHA-256 または出力形状が異なる) か, モデルが YOLO11 の検出モデルではありません. モデルをエクスポートし直し, ツールで `model.json` を再生成してください."
+    },
+    {
+      "q": "`YOLO_PROVIDER_UNAVAILABLE` が報告される理由",
+      "a": "このプラグインが有効になっていない, `component` が間違っている, または AutoJs6 とこのプラグインの署名が異なる (自分でビルドした AutoJs6 と公式プラグインの組み合わせなど) ことが原因です. プラグインセンターでこのプラグインを有効にし, 署名が同じバージョンを使ってください."
+    }
+  ],
+  "instruction_p_more": "すべてのオプションとエラーコードは AutoJs6 ドキュメントの [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) の章, モデルの要件は [プロジェクトページ]({{ repo_url }}) を参照してください."
 }
