@@ -58,4 +58,4 @@ answer.result.detections.forEach((d) => console.log(d.label, d.confidence));
 
 本外掛未啟用, `component` 寫錯, 或 AutoJs6 與本外掛的簽章不同 (例如自行建置的 AutoJs6 搭配官方外掛). 在外掛中心啟用本外掛, 並使用簽章一致的版本.
 
-完整的參數與錯誤代碼見 AutoJs6 文件的 [物件偵測 (YOLO)](https://docs.autojs6.com/#/yolo) 章節, 模型需求見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).
+完整的參數與錯誤代碼見 AutoJs6 文件的 [物件偵測 (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) 章節, 模型需求見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).

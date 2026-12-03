@@ -58,4 +58,4 @@ answer.result.detections.forEach((d) => console.log(d.label, d.confidence));
 
 本插件未啟用, `component` 寫錯, 或 AutoJs6 與本插件的簽名不同 (例如自行構建的 AutoJs6 搭配官方插件). 在插件中心啟用本插件, 並使用簽名一致的版本.
 
-完整的參數與錯誤代碼見 AutoJs6 文檔的 [目標檢測 (YOLO)](https://docs.autojs6.com/#/yolo) 章節, 模型要求見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).
+完整的參數與錯誤代碼見 AutoJs6 文檔的 [目標檢測 (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) 章節, 模型要求見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).

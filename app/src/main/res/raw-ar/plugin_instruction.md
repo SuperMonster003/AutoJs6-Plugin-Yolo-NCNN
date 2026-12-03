@@ -58,4 +58,4 @@ answer.result.detections.forEach((d) => console.log(d.label, d.confidence));
 
 هذه الإضافة غير مفعلة, أو قيمة `component` خاطئة, أو أن AutoJs6 وهذه الإضافة موقعان بتوقيعين مختلفين (مثل AutoJs6 مبني ذاتيا مع الإضافة الرسمية). فعل هذه الإضافة في مركز الإضافات واستخدم إصدارات بالتوقيع نفسه.
 
-تجد جميع الخيارات ورموز الأخطاء في فصل [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) في وثائق AutoJs6, ومتطلبات النموذج في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).
+تجد جميع الخيارات ورموز الأخطاء في فصل [Object Detection (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) في وثائق AutoJs6, ومتطلبات النموذج في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).

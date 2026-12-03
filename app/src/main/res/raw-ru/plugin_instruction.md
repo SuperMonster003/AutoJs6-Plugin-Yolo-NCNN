@@ -58,4 +58,4 @@ answer.result.detections.forEach((d) => console.log(d.label, d.confidence));
 
 Этот плагин не включен, `component` указан неверно, или AutoJs6 и этот плагин подписаны разными подписями (например, самостоятельно собранный AutoJs6 с официальным плагином). Включите этот плагин в центре плагинов и используйте версии с одинаковой подписью.
 
-Все параметры и коды ошибок описаны в главе [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) документации AutoJs6, требования к модели приведены на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).
+Все параметры и коды ошибок описаны в главе [Object Detection (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) документации AutoJs6, требования к модели приведены на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN).

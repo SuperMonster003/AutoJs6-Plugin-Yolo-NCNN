@@ -58,4 +58,4 @@ Ultralytics로 YOLO11 탐지 모델을 NCNN 형식으로 내보낸 다음 (`yolo
 
 이 플러그인이 사용 설정되지 않았거나, `component`가 잘못되었거나, AutoJs6와 이 플러그인의 서명이 다른 경우입니다 (직접 빌드한 AutoJs6와 공식 플러그인의 조합 등). 플러그인 센터에서 이 플러그인을 사용 설정하고 서명이 같은 버전을 사용하세요.
 
-모든 옵션과 오류 코드는 AutoJs6 문서의 [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) 장을, 모델 요구 사항은 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN)를 참고하세요.
+모든 옵션과 오류 코드는 AutoJs6 문서의 [Object Detection (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) 장을, 모델 요구 사항은 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN)를 참고하세요.

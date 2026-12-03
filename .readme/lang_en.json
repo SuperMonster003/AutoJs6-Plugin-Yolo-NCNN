@@ -129,5 +129,5 @@
       "a": "This plugin is not enabled, `component` is wrong, or AutoJs6 and this plugin are signed differently (for example a self-built AutoJs6 with the official plugin). Enable this plugin in the Plugin Center and use versions with the same signature."
     }
   ],
-  "instruction_p_more": "See the [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) chapter of the AutoJs6 documentation for all options and error codes, and the [project homepage]({{ repo_url }}) for the model requirements."
+  "instruction_p_more": "See the [Object Detection (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) chapter of the AutoJs6 documentation for all options and error codes, and the [project homepage]({{ repo_url }}) for the model requirements."
 }

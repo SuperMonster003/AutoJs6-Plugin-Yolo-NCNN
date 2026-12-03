@@ -58,4 +58,4 @@ Export a YOLO11 detection model to NCNN with Ultralytics (`yolo export format=nc
 
 This plugin is not enabled, `component` is wrong, or AutoJs6 and this plugin are signed differently (for example a self-built AutoJs6 with the official plugin). Enable this plugin in the Plugin Center and use versions with the same signature.
 
-See the [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) chapter of the AutoJs6 documentation for all options and error codes, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN) for the model requirements.
+See the [Object Detection (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) chapter of the AutoJs6 documentation for all options and error codes, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN) for the model requirements.

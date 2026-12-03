@@ -58,4 +58,4 @@ Ultralytics で YOLO11 の検出モデルを NCNN 形式にエクスポートし
 
 このプラグインが有効になっていない, `component` が間違っている, または AutoJs6 とこのプラグインの署名が異なる (自分でビルドした AutoJs6 と公式プラグインの組み合わせなど) ことが原因です. プラグインセンターでこのプラグインを有効にし, 署名が同じバージョンを使ってください.
 
-すべてのオプションとエラーコードは AutoJs6 ドキュメントの [Object Detection (YOLO)](https://docs.autojs6.com/#/yolo) の章, モデルの要件は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN) を参照してください.
+すべてのオプションとエラーコードは AutoJs6 ドキュメントの [Object Detection (YOLO)](https://supermonster003.github.io/AutoJs6-Documentation/#/yolo) の章, モデルの要件は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN) を参照してください.
