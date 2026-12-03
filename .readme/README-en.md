@@ -214,7 +214,7 @@ The plugin is designed fail-closed; the following mechanisms are always in effec
 
 ******
 
-Requires AutoJs6 with a version code of at least 5275 (that is, 6.8.0 or later) signed with the same certificate as the plugin; Android 24+ (Android 7.0), targetSdk 37; the device must be `arm64-v8a, armeabi-v7a, x86, x86_64`. Plugin protocol version 1.0; current provider version 0.2.0 (version code 41).
+Requires AutoJs6 with a version code of at least 5275 (that is, 6.8.0 or later) signed with the same certificate as the plugin; Android 24+ (Android 7.0), targetSdk 37; the device must be `arm64-v8a, armeabi-v7a, x86, x86_64`. Plugin protocol version 1.0; current provider version 0.2.1 (version code 41).
 
 ******
 
@@ -222,7 +222,7 @@ Requires AutoJs6 with a version code of at least 5275 (that is, 6.8.0 or later) 
 
 ******
 
-This repository is public, but the plugin has neither a public Release nor an entry in the official plugin index yet; the compatible host AutoJs6 6.8.0 (5275) has not been formally released, but that release is no longer a hard prerequisite for publishing this plugin, and the public Release and index entry are gated on a production-signed APK and the final on-device verification. Without `sign.properties`, `assembleRelease` produces an unsigned APK that is source/build evidence only, not a publishable artifact. The current version is 0.2.0 (version code 41); defects are fixed forward with a new version code, never by rollback. Production signing, final on-device verification, and publication status are bound by the external R6 evidence archive; see the [engineering notes](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
+This repository is public, but the plugin has neither a public Release nor an entry in the official plugin index yet; the compatible host AutoJs6 6.8.0 (5275) has not been formally released, but that release is no longer a hard prerequisite for publishing this plugin, and the public Release and index entry are gated on a production-signed APK and the final on-device verification. Without `sign.properties`, `assembleRelease` produces an unsigned APK that is source/build evidence only, not a publishable artifact. The current version is 0.2.1 (version code 41); defects are fixed forward with a new version code, never by rollback. Production signing, final on-device verification, and publication status are bound by the external R6 evidence archive; see the [engineering notes](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
 
 ******
 
@@ -250,6 +250,13 @@ Before any Gradle build, the same gate also runs the eight standard-library test
 
 ******
 
+# v0.2.1
+
+###### 2026/12/03
+
+* `Improvement` Rewrote the instructions shown in Plugin Center in four parts: getting started, using it in scripts, requirements and FAQ
+* `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
+
 # v0.2.0
 
 ###### 2026/10/16
@@ -264,13 +271,6 @@ Before any Gradle build, the same gate also runs the eight standard-library test
 
 * `Improvement` Plugin Center icons use the sizes, positions, light and dark artwork, and circular backgrounds adjusted in Icon Studio, retaining reproducible sources and parameters
 * `Improvement` Android App info icons share Icon Studio artwork and light/dark backgrounds while preserving transparent Plugin Center artwork and existing launcher choices
-
-# v0.1.3
-
-###### 2026/09/19
-
-* `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
-* `Improvement` Raise compileSdk and targetSdk to 37 (Android 17); the plugin's behavior does not depend on the new target
 
 ##### For more release history, see
 

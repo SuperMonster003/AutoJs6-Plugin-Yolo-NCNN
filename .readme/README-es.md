@@ -214,7 +214,7 @@ El plugin está diseñado fail-closed; los siguientes mecanismos están siempre 
 
 ******
 
-Requiere AutoJs6 con código de versión no inferior a 5275 (es decir, 6.8.0 o posterior) firmado con el mismo certificado que el plugin; Android 24+ (Android 7.0), targetSdk 37; el dispositivo debe ser `arm64-v8a, armeabi-v7a, x86, x86_64`. Versión de protocolo del plugin 1.0; versión actual del provider 0.2.0 (código de versión 41).
+Requiere AutoJs6 con código de versión no inferior a 5275 (es decir, 6.8.0 o posterior) firmado con el mismo certificado que el plugin; Android 24+ (Android 7.0), targetSdk 37; el dispositivo debe ser `arm64-v8a, armeabi-v7a, x86, x86_64`. Versión de protocolo del plugin 1.0; versión actual del provider 0.2.1 (código de versión 41).
 
 ******
 
@@ -222,7 +222,7 @@ Requiere AutoJs6 con código de versión no inferior a 5275 (es decir, 6.8.0 o p
 
 ******
 
-Este repositorio es público, pero el plugin aún no tiene una Release pública ni entrada en el índice oficial de plugins; el host compatible AutoJs6 6.8.0 (5275) aún no se ha publicado formalmente, pero esa publicación ya no es un requisito previo estricto para publicar este plugin, y la Release pública y la entrada en el índice dependen de un APK firmado para producción y de la verificación final en dispositivo. Sin `sign.properties`, `assembleRelease` produce un APK sin firmar que es solo evidencia de fuente/compilación, no un artefacto publicable. La versión actual es 0.2.0 (código de versión 41); los defectos se corrigen hacia adelante con un nuevo código de versión, nunca con reversiones. La firma de producción, la verificación final en dispositivo y el estado de publicación quedan fijados por el archivo externo de evidencias R6; ver las [notas de ingeniería](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
+Este repositorio es público, pero el plugin aún no tiene una Release pública ni entrada en el índice oficial de plugins; el host compatible AutoJs6 6.8.0 (5275) aún no se ha publicado formalmente, pero esa publicación ya no es un requisito previo estricto para publicar este plugin, y la Release pública y la entrada en el índice dependen de un APK firmado para producción y de la verificación final en dispositivo. Sin `sign.properties`, `assembleRelease` produce un APK sin firmar que es solo evidencia de fuente/compilación, no un artefacto publicable. La versión actual es 0.2.1 (código de versión 41); los defectos se corrigen hacia adelante con un nuevo código de versión, nunca con reversiones. La firma de producción, la verificación final en dispositivo y el estado de publicación quedan fijados por el archivo externo de evidencias R6; ver las [notas de ingeniería](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md).
 
 ******
 
@@ -250,6 +250,13 @@ Antes de cualquier compilación Gradle, la misma puerta también ejecuta las och
 
 ******
 
+# v0.2.1
+
+###### 2026/12/03
+
+* `Mejora` Se reescribieron las instrucciones del Centro de plugins en cuatro partes: primeros pasos, uso en scripts, requisitos y preguntas frecuentes
+* `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
+
 # v0.2.0
 
 ###### 2026/10/16
@@ -264,13 +271,6 @@ Antes de cualquier compilación Gradle, la misma puerta también ejecuta las och
 
 * `Mejora` Los iconos del centro de plugins usan los tamaños, posiciones, imágenes claras y oscuras y fondos circulares ajustados en Icon Studio, conservando fuentes y parámetros reproducibles
 * `Mejora` Los iconos de información de la aplicación de Android comparten las imágenes y los fondos claros y oscuros de Icon Studio, conservando las imágenes transparentes del centro de plugins y las opciones del lanzador
-
-# v0.1.3
-
-###### 2026/09/19
-
-* `Corrección` Advertencias de lectura de SDK XML v4 con AGP 9.1 y comprobaciones de alineación nativa de APK activadas por error al ensamblar pruebas unitarias JVM, mediante los plugins de compilación compartidos 1.8.3
-* `Mejora` compileSdk y targetSdk suben a 37 (Android 17); el comportamiento del plugin no depende del nuevo objetivo
 
 ##### Para más historial, ver
 
