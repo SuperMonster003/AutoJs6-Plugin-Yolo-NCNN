@@ -295,7 +295,7 @@ manifest 是兼容性契约而非重标签工具: 打开会话时核验三个文
 - [模型与验证资产许可政策](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/model-license-policy.md)
 - [0.1.0 发行说明 (工程口径)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/release-notes/0.1.0.md)
 - [工程记录 (原审计式 README 全文)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md)
-- [项目路线图 (含历史里程碑与后续计划)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
+- [项目路线图 (含历史里程碑与未实施的计划)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
 
 ******
 

@@ -84,7 +84,7 @@
     "[Política de licencias de modelos y recursos de validación]({{ model_license_doc_url }})",
     "[Notas de la versión 0.1.0 (redacción de ingeniería)]({{ release_notes_url }})",
     "[Notas de ingeniería (el antiguo README de auditoría íntegro)]({{ engineering_notes_url }})",
-    "[Hoja de ruta del proyecto (hitos pasados y planes futuros)]({{ roadmap_url }})"
+    "[Hoja de ruta del proyecto (hitos pasados y planes no implementados)]({{ roadmap_url }})"
   ],
   "h3_resource_layout": "Estructura de recursos",
   "p_resource_layout": "README y CHANGELOG se generan sin conexión con `.python/generate_markdown.py` a partir de las fuentes JSON anteriores (solo biblioteca estándar, cero red). Para cambiar la documentación, edite las fuentes JSON en lugar del Markdown generado y regenere con los comandos siguientes; `--check` verifica que las salidas coincidan con las fuentes",

@@ -295,7 +295,7 @@ El código fuente del plugin se publica bajo [MPL-2.0](https://github.com/SuperM
 - [Política de licencias de modelos y recursos de validación](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/model-license-policy.md)
 - [Notas de la versión 0.1.0 (redacción de ingeniería)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/release-notes/0.1.0.md)
 - [Notas de ingeniería (el antiguo README de auditoría íntegro)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md)
-- [Hoja de ruta del proyecto (hitos pasados y planes futuros)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
+- [Hoja de ruta del proyecto (hitos pasados y planes no implementados)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
 
 ******
 

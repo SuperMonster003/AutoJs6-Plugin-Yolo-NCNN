@@ -84,7 +84,7 @@
     "[모델 및 검증 애셋 라이선스 정책]({{ model_license_doc_url }})",
     "[0.1.0 릴리스 노트 (엔지니어링 문구)]({{ release_notes_url }})",
     "[엔지니어링 노트 (구 감사 스타일 README 전문)]({{ engineering_notes_url }})",
-    "[프로젝트 로드맵 (지난 마일스톤과 향후 계획)]({{ roadmap_url }})"
+    "[프로젝트 로드맵 (지난 마일스톤과 구현되지 않은 계획)]({{ roadmap_url }})"
   ],
   "h3_resource_layout": "리소스 구조",
   "p_resource_layout": "README와 CHANGELOG는 `.python/generate_markdown.py`가 위의 JSON 소스에서 오프라인으로 생성합니다 (표준 라이브러리만, 네트워크 0회). 문서를 바꾸려면 생성된 Markdown이 아니라 JSON 소스를 편집한 뒤 아래 명령으로 재생성하세요. `--check`는 산출물이 소스와 일치하는지 검증합니다",

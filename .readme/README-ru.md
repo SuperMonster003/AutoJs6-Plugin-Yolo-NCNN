@@ -295,7 +295,7 @@ models/yolo11n/
 - [Политика лицензирования моделей и проверочных ресурсов](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/model-license-policy.md)
 - [Заметки к выпуску 0.1.0 (инженерная формулировка)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/release-notes/0.1.0.md)
 - [Инженерные заметки (прежний аудиторский README целиком)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md)
-- [Дорожная карта проекта (прошедшие вехи и планы)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
+- [Дорожная карта проекта (прошедшие вехи и нереализованные планы)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
 
 ******
 

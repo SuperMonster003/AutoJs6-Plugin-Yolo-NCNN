@@ -84,7 +84,7 @@
     "[モデルと検証アセットのライセンスポリシー]({{ model_license_doc_url }})",
     "[0.1.0 リリースノート (エンジニアリング表現)]({{ release_notes_url }})",
     "[エンジニアリングノート (旧監査スタイル README の全文)]({{ engineering_notes_url }})",
-    "[プロジェクトロードマップ (過去のマイルストーンと今後の計画)]({{ roadmap_url }})"
+    "[プロジェクトロードマップ (過去のマイルストーンと実装されなかった計画)]({{ roadmap_url }})"
   ],
   "h3_resource_layout": "リソース構成",
   "p_resource_layout": "README と CHANGELOG は `.python/generate_markdown.py` が上記の JSON ソースからオフラインで生成します (標準ライブラリのみ, ネットワークゼロ). ドキュメントの変更は生成済み Markdown ではなく JSON ソースを編集し, 以下のコマンドで再生成してください. `--check` は生成物とソースの一致を検証します",

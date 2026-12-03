@@ -84,7 +84,7 @@
     "[Model and validation-asset license policy]({{ model_license_doc_url }})",
     "[0.1.0 release notes (engineering wording)]({{ release_notes_url }})",
     "[Engineering notes (the former audit-style README in full)]({{ engineering_notes_url }})",
-    "[Project roadmap (history milestones and future plans)]({{ roadmap_url }})"
+    "[Project roadmap (history milestones and plans that were not implemented)]({{ roadmap_url }})"
   ],
   "h3_resource_layout": "Resource Layout",
   "p_resource_layout": "README and CHANGELOG are generated offline by `.python/generate_markdown.py` from the JSON sources above (standard library only, zero network). To change the docs, edit the JSON sources rather than the generated Markdown, then regenerate with the commands below; `--check` verifies that the outputs match the sources",

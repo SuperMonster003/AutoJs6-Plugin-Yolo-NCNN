@@ -84,7 +84,7 @@
     "[模型與驗證資產授權政策]({{ model_license_doc_url }})",
     "[0.1.0 發行說明 (工程口徑)]({{ release_notes_url }})",
     "[工程紀錄 (原審計式 README 全文)]({{ engineering_notes_url }})",
-    "[專案路線圖 (含歷史里程碑與後續計畫)]({{ roadmap_url }})"
+    "[專案路線圖 (含歷史里程碑與未實作的計畫)]({{ roadmap_url }})"
   ],
   "h3_resource_layout": "資源結構",
   "p_resource_layout": "README 與 CHANGELOG 由 `.python/generate_markdown.py` 從上述 JSON 來源離線生成 (僅標準程式庫, 零連網). 修改文件請編輯 JSON 來源檔案而非生成的 Markdown, 然後執行以下指令重新生成; `--check` 用於驗證生成物與來源一致",

@@ -295,7 +295,7 @@ Gradle ビルド前に同じゲートが `tools/generate_yolo_ncnn_manifest.py` 
 - [モデルと検証アセットのライセンスポリシー](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/model-license-policy.md)
 - [0.1.0 リリースノート (エンジニアリング表現)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/release-notes/0.1.0.md)
 - [エンジニアリングノート (旧監査スタイル README の全文)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/docs/engineering-notes.md)
-- [プロジェクトロードマップ (過去のマイルストーンと今後の計画)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
+- [プロジェクトロードマップ (過去のマイルストーンと実装されなかった計画)](https://github.com/SuperMonster003/AutoJs6-Plugin-Yolo-NCNN/blob/master/ROADMAP.md)
 
 ******
 
